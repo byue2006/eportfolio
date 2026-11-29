@@ -13,6 +13,9 @@ SITE = 'https://brianyue.me'          # the live domain (Cloudflare)
 EMAIL = 'brian.yue@duke.edu'
 LINKEDIN = 'https://www.linkedin.com/in/brianyihanyue/'
 DOI = 'https://doi.org/10.2514/6.2026-4344'
+# Google Search Console ownership check: paste only the content="..." value of the tag Search Console gives
+# (Settings, Ownership verification, HTML tag). Public by design; it goes on the home page only.
+GOOGLE_SITE_VERIFICATION = ''
 RESUME = 'Brian-Yue-Resume.pdf'      # the name the résumé downloads under: a copy of resume.pdf, made on every build (see the end of this file)
 
 # The site logo: bold Geist BY with an orange square stop on a white tile (tools/make_brand.py makes the
@@ -327,6 +330,7 @@ def page(title, desc, P, active, main, progress=False, path=None, schema='', sha
                   f'<a href="{P}about.html"{cur("about")}>About <span>03</span></a>'
                   f'<a href="{P}personal.html" data-nav="personal"{cur("personal")}{"" if HAS_PERSONAL else " hidden"}>Personal <span>04</span></a>'
                   f'<a href="{P}{RESUME}" target="_blank" rel="noopener">Résumé <span>PDF</span></a>')
+    google_verify = f'\n<meta name="google-site-verification" content="{GOOGLE_SITE_VERIFICATION}">' if GOOGLE_SITE_VERIFICATION and path == '' else ''
     canon = '' if path is None else f'\n<link rel="canonical" href="{SITE}/{path}">\n<meta property="og:url" content="{SITE}/{path}">'
     out = f'''<!doctype html>
 <html lang="en" data-theme="dark">
@@ -335,7 +339,7 @@ def page(title, desc, P, active, main, progress=False, path=None, schema='', sha
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
-<meta name="author" content="Brian Yue">
+<meta name="author" content="Brian Yue">{google_verify}
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0b0c0d">
 <meta property="og:title" content="{esc(title)}">

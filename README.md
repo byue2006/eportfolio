@@ -84,6 +84,14 @@ The site is tuned to download as little as possible without looking any differen
 - **Lighting** for the 3D viewer (`assets/studio.hdr`) is stored compressed by `tools/make_studio_env.py`.
 - Scripts, styles and pages are compressed in transit by Cloudflare automatically.
 
+## Showing up in search
+
+Search engines don't find a new site on their own for weeks, especially one nothing links to yet.
+
+- **Google (and Gemini, which searches with Google):** the site is registered in Google Search Console, under your own Google account. Search Console shows what Google has indexed and lets you ask it to look at a page again.
+- **Bing (also feeds ChatGPT search, Copilot, DuckDuckGo):** notified directly with `python3 tools/indexnow.py` after a deploy. The file `e145e00d3f1ab9206c096895a8642965.txt` in the top folder is its key: leave it there.
+- **Links help most:** put `brianyue.me` in your LinkedIn profile (Contact info, Website, and Featured), your GitHub profile, and your email signature.
+
 ## Notes for Claude
 
 `CLAUDE.md` holds the project brief Claude reads at the start of every session: Brian's preferences, the facts and credits that must stay accurate, open items, and a decision log. Update it (and the change log below) with every change.
@@ -97,6 +105,7 @@ The site is tuned to download as little as possible without looking any differen
 
 Newest first. The detailed version, with what was considered and why, is the Decision log in `CLAUDE.md`.
 
+- **2026-11-29** Search: checked that nothing blocks Google (every page answers it normally); notified Bing via IndexNow; the site is ready for Google Search Console's HTML-tag check.
 - **2026-11-23** Shear balance page: the carriage idea is now credited to the grad student in the story and the summary, not only in the "What was mine" box.
 - **2026-11-13** `www.brianyue.me` added (both addresses now listed in `wrangler.jsonc`).
 - **2026-11-13** Résumé now downloads as `Brian-Yue-Resume.pdf` (the old `resume.pdf` link still works). Each project page shows its own picture when its link is shared. Phone QR card redone at three times the resolution.

@@ -100,6 +100,9 @@ Please don't upload photos where the PlaySeat client's face is visible, unless h
 
 - [ ] **Updated résumé PDF.** It should say "sole author" for the TTBW paper and list Duke Aero from August 2024. Upload it and it replaces `resume.pdf`. Before exporting from Word, set File → Properties → Title to "Brian Yue Résumé": right now the browser tab shows "Resume ME".
 
+- [ ] **Google Search Console** (so the site shows up on Google and in Gemini): go to search.google.com/search-console, add the property as a **URL prefix**, `https://brianyue.me/`, pick **HTML tag**, and send Claude the line it shows you. Then click Verify once Claude says it's live.
+- [ ] **Link the site from LinkedIn** (Contact info → Website, and the Featured section) and your GitHub profile.
+
 **Cloudflare:** nothing to do. `www.brianyue.me` is set up from the project files now.
 
 ## Already done (no need to send)
