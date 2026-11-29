@@ -8,14 +8,17 @@ for Google, the site is registered in Google Search Console (see README, "Showin
 The key is public by design. IndexNow checks that https://brianyue.me/<KEY>.txt contains it, which proves the
 request comes from whoever runs the site. Keep that file in the repository root.
 """
-import json, re, sys, urllib.request
+import json, os, re, sys, urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 SITE, HOST = 'https://brianyue.me', 'brianyue.me'
 KEY = 'e145e00d3f1ab9206c096895a8642965'
 
 
 def main():
-    urls = re.findall(r'<loc>([^<]+)</loc>', urllib.request.urlopen(SITE + '/sitemap.xml', timeout=30).read().decode())
+    # the sitemap from the repository (the live copy is the same file; Cloudflare turns away Python's default user agent)
+    urls = re.findall(r'<loc>([^<]+)</loc>', open(os.path.join(ROOT, 'sitemap.xml'), encoding='utf-8').read())
     body = json.dumps({'host': HOST, 'key': KEY, 'keyLocation': f'{SITE}/{KEY}.txt', 'urlList': urls}).encode()
     req = urllib.request.Request('https://api.indexnow.org/indexnow', data=body, method='POST',
                                  headers={'Content-Type': 'application/json; charset=utf-8'})
