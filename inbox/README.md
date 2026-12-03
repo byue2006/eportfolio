@@ -98,7 +98,7 @@ Please don't upload photos where the PlaySeat client's face is visible, unless h
 
 **Files to send when ready:**
 
-- [x] **Engine bracket photos:** placed. One question: which version and load case is "Smaller Pedastal" (the 1.45 GPa peak at the lugs)? It's held back until then. Still welcome: a high-resolution render, and stress plots of the final version once it passes.
+- [x] **Engine bracket:** V10 is on the page in 3D (outside and cut-away), with your V1–V10 story and plots. Next: when the fillets, bore-end margin and buckling study are done, send the results and the page gets updated (and the mass reduction can go in the summary).
 
 - [ ] **Updated résumé PDF.** It should say "sole author" for the TTBW paper and list Duke Aero from August 2024. Upload it and it replaces `resume.pdf`. Before exporting from Word, set File → Properties → Title to "Brian Yue Résumé": right now the browser tab shows "Resume ME".
 

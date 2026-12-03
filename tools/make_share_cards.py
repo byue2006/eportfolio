@@ -27,6 +27,7 @@ PICK = {
     # ISSDC: every robot render is a wide strip whose labels a square crop would cut, so it shows the competition's logo instead
     'issdc': dict(image=None, logo='images/logo-issdc.webp', bg='#0b0d12', sub='Kennedy Space Center · 2023'),
     'coaching': dict(pos='50% 35%'),                                       # the tactics board, no faces
+    'ge-bracket': dict(fit=True, tint='#e4e6e9'),                          # the whole cut-away render
 }
 
 

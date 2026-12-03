@@ -6,6 +6,20 @@
     "poster": "media/closure.webp",
     "orbit": "-30deg 58deg auto"
   },
+  "ge-bracket-cut.glb": {
+    "kind": "model",
+    "bytes": 50660,
+    "parts": 2,
+    "poster": "media/ge-bracket-cut.webp",
+    "orbit": "16deg 66deg 74%"
+  },
+  "ge-bracket.glb": {
+    "kind": "model",
+    "bytes": 85072,
+    "parts": 1,
+    "poster": "media/ge-bracket.webp",
+    "orbit": "38deg 60deg 88%"
+  },
   "shear-balance.glb": {
     "kind": "model",
     "bytes": 846200,

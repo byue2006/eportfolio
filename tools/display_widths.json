@@ -93,13 +93,6 @@
     0
    ]
   },
-  "images/ge-section.webp": {
-   "px": 1409,
-   "box": [
-    0,
-    0
-   ]
-  },
   "images/logo-duke-aero.svg": {
    "px": 706,
    "box": [
@@ -123,6 +116,13 @@
   },
   "images/logo-ncstate.svg": {
    "px": 787,
+   "box": [
+    0,
+    0
+   ]
+  },
+  "media/ge-bracket-cut.webp": {
+   "px": 1471,
    "box": [
     0,
     0
@@ -381,13 +381,6 @@
     0
    ]
   },
-  "images/ge-section.webp": {
-   "px": 1124,
-   "box": [
-    0,
-    0
-   ]
-  },
   "images/logo-duke-aero.svg": {
    "px": 0,
    "box": [
@@ -397,6 +390,13 @@
   },
   "media/closure.webp": {
    "px": 1640,
+   "box": [
+    0,
+    0
+   ]
+  },
+  "media/ge-bracket-cut.webp": {
+   "px": 1173,
    "box": [
     0,
     0
@@ -411,8 +411,43 @@
     0
    ]
   },
+  "images/d/ge-core-fea-1152.webp": {
+   "px": 1054,
+   "box": [
+    0,
+    0
+   ]
+  },
+  "images/d/ge-iso-horizontal-1152.webp": {
+   "px": 1053,
+   "box": [
+    0,
+    0
+   ]
+  },
+  "images/d/ge-iso-vertical-1152.webp": {
+   "px": 1054,
+   "box": [
+    0,
+    0
+   ]
+  },
   "images/d/ge-original-bracket-661.webp": {
    "px": 1235,
+   "box": [
+    0,
+    0
+   ]
+  },
+  "images/d/ge-v1-1152.webp": {
+   "px": 1054,
+   "box": [
+    0,
+    0
+   ]
+  },
+  "images/d/ge-v1-lug-1152.webp": {
+   "px": 1053,
    "box": [
     0,
     0
@@ -425,22 +460,8 @@
     0
    ]
   },
-  "images/ge-core-fea.webp": {
-   "px": 1053,
-   "box": [
-    0,
-    0
-   ]
-  },
   "images/ge-corrugation.webp": {
    "px": 1053,
-   "box": [
-    0,
-    0
-   ]
-  },
-  "images/ge-iso-horizontal.webp": {
-   "px": 1054,
    "box": [
     0,
     0
@@ -453,13 +474,6 @@
     0
    ]
   },
-  "images/ge-iso-vertical.webp": {
-   "px": 1054,
-   "box": [
-    0,
-    0
-   ]
-  },
   "images/ge-section.webp": {
    "px": 1669,
    "box": [
@@ -467,14 +481,42 @@
     0
    ]
   },
-  "images/ge-v1-lug.webp": {
+  "images/ge-smaller-pedestal.webp": {
+   "px": 1054,
+   "box": [
+    0,
+    0
+   ]
+  },
+  "images/ge-v10-42-iso.webp": {
    "px": 1053,
    "box": [
     0,
     0
    ]
   },
-  "images/ge-v1.webp": {
+  "images/ge-v10-42.webp": {
+   "px": 1054,
+   "box": [
+    0,
+    0
+   ]
+  },
+  "images/ge-v10-section.webp": {
+   "px": 1633,
+   "box": [
+    0,
+    0
+   ]
+  },
+  "images/ge-v10-torsion-iso.webp": {
+   "px": 1054,
+   "box": [
+    0,
+    0
+   ]
+  },
+  "images/ge-v10-torsion.webp": {
    "px": 1053,
    "box": [
     0,
@@ -482,7 +524,14 @@
    ]
   },
   "images/ge-v3.webp": {
-   "px": 1514,
+   "px": 1056,
+   "box": [
+    0,
+    0
+   ]
+  },
+  "images/ge-v5-iso.webp": {
+   "px": 1632,
    "box": [
     0,
     0

@@ -445,6 +445,23 @@
       } else if (a === 'reset') { mv.cameraOrbit = home; mv.cameraTarget = 'auto auto auto'; mv.fieldOfView = 'auto'; mv.resetTurntableRotation && mv.resetTurntableRotation(0); }
       else if (a === 'full') full(stage);
     });
+    var sw = fig.querySelector('.views');   // Outside / Cut-away: swap the model, its labels and its starting camera
+    if (sw) sw.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b || b.getAttribute('aria-pressed') === 'true') return;
+      var key = b.getAttribute('data-view');
+      Array.prototype.forEach.call(sw.querySelectorAll('button'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      Array.prototype.forEach.call(fig.querySelectorAll('.hs[data-view]'), function (h) { h.hidden = h.getAttribute('data-view') !== key; });
+      fig.classList.remove('is-loaded');
+      home = b.getAttribute('data-orbit');
+      mv.addEventListener('load', function once() {   // the viewer keeps its camera across a model swap, so aim it once the new model is in
+        mv.removeEventListener('load', once);
+        if (mv.resetTurntableRotation) mv.resetTurntableRotation(0);   // auto-rotate turns the model itself; start each view square
+        mv.cameraTarget = 'auto auto auto'; mv.fieldOfView = 'auto'; mv.cameraOrbit = home;
+        if (mv.jumpCameraToGoal) mv.jumpCameraToGoal();
+      });
+      mv.setAttribute('camera-orbit', home);
+      mv.setAttribute('src', b.getAttribute('data-src'));
+    });
   });
 
   Array.prototype.forEach.call(document.querySelectorAll('.vid'), function (fig) {
