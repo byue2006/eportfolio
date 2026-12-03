@@ -3,10 +3,10 @@
   "images/portrait.jpg": "images/d/portrait-1152.webp"
  },
  "index.html": {
-  "images/closure-machined.webp": "images/d/closure-machined-1280.webp",
+  "images/closure-machined.webp": "images/d/closure-machined-1216.webp",
   "images/logo-issdc.webp": "images/d/logo-issdc-448.webp",
   "images/logo-tis.webp": "images/d/logo-tis-832.webp",
-  "images/playseat-iso.webp": "images/d/playseat-iso-1280.webp",
+  "images/playseat-iso.webp": "images/d/playseat-iso-1216.webp",
   "images/portrait.jpg": "images/d/portrait-1024.webp"
  },
  "leadership/coaching.html": {
@@ -24,6 +24,9 @@
   "images/issdc-robot-grabber.webp": "images/d/issdc-robot-grabber-1097.webp",
   "images/issdc-with-dad.webp": "images/d/issdc-with-dad-1152.webp",
   "images/logo-issdc.webp": "images/d/logo-issdc-192.webp"
+ },
+ "work/ge-bracket.html": {
+  "images/ge-original-bracket.webp": "images/d/ge-original-bracket-661.webp"
  },
  "work/happy-meal.html": {
   "images/playseat-iso.webp": "images/d/playseat-iso-1152.webp",

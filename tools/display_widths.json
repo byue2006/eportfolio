@@ -1,6 +1,6 @@
 {
  "about.html": {
-  "images/portrait.jpg": {
+  "images/d/portrait-1152.webp": {
    "px": 1059,
    "box": [
     0,
@@ -38,7 +38,7 @@
    ]
   },
   "images/card-toy.webp": {
-   "px": 1059,
+   "px": 1104,
    "box": [
     0,
     0
@@ -51,13 +51,6 @@
     0
    ]
   },
-  "images/closure-machined.webp": {
-   "px": 1128,
-   "box": [
-    0,
-    0
-   ]
-  },
   "images/coaching-timeout.webp": {
    "px": 1316,
    "box": [
@@ -65,8 +58,43 @@
     0
    ]
   },
+  "images/d/closure-machined-1280.webp": {
+   "px": 1104,
+   "box": [
+    0,
+    0
+   ]
+  },
+  "images/d/logo-issdc-448.webp": {
+   "px": 366,
+   "box": [
+    0,
+    0
+   ]
+  },
+  "images/d/logo-tis-832.webp": {
+   "px": 769,
+   "box": [
+    0,
+    0
+   ]
+  },
+  "images/d/playseat-iso-1280.webp": {
+   "px": 1104,
+   "box": [
+    0,
+    0
+   ]
+  },
+  "images/d/portrait-1024.webp": {
+   "px": 894,
+   "box": [
+    0,
+    0
+   ]
+  },
   "images/logo-duke-aero.svg": {
-   "px": 641,
+   "px": 706,
    "box": [
     0,
     0
@@ -80,14 +108,7 @@
    ]
   },
   "images/logo-egr-corp.webp": {
-   "px": 805,
-   "box": [
-    0,
-    0
-   ]
-  },
-  "images/logo-issdc.webp": {
-   "px": 366,
+   "px": 887,
    "box": [
     0,
     0
@@ -95,27 +116,6 @@
   },
   "images/logo-ncstate.svg": {
    "px": 787,
-   "box": [
-    0,
-    0
-   ]
-  },
-  "images/logo-tis.webp": {
-   "px": 769,
-   "box": [
-    0,
-    0
-   ]
-  },
-  "images/playseat-iso.webp": {
-   "px": 1128,
-   "box": [
-    0,
-    0
-   ]
-  },
-  "images/portrait.jpg": {
-   "px": 894,
    "box": [
     0,
     0
@@ -193,28 +193,28 @@
     0
    ]
   },
-  "images/coaching-vball-dark.webp": {
+  "images/d/coaching-vball-dark-1152.webp": {
    "px": 1059,
    "box": [
     0,
     0
    ]
   },
-  "images/coaching-vball-white.webp": {
+  "images/d/coaching-vball-white-1152.webp": {
    "px": 1059,
    "box": [
     0,
     0
    ]
   },
-  "images/coaching-with-coach.webp": {
+  "images/d/coaching-with-coach-1152.webp": {
    "px": 1059,
    "box": [
     0,
     0
    ]
   },
-  "images/logo-tis.webp": {
+  "images/d/logo-tis-448.webp": {
    "px": 0,
    "box": [
     400,
@@ -223,11 +223,60 @@
   }
  },
  "leadership/issdc.html": {
-  "images/issdc-alaskol-atmosphere.webp": {
+  "images/d/issdc-alaskol-atmosphere-1152.webp": {
    "px": 1054,
    "box": [
     0,
     0
+   ]
+  },
+  "images/d/issdc-china-finals-1216.webp": {
+   "px": 1116,
+   "box": [
+    0,
+    0
+   ]
+  },
+  "images/d/issdc-ksc-team-1152.webp": {
+   "px": 1059,
+   "box": [
+    0,
+    0
+   ]
+  },
+  "images/d/issdc-presenting-1152.webp": {
+   "px": 1056,
+   "box": [
+    0,
+    0
+   ]
+  },
+  "images/d/issdc-robot-cutter-1152.webp": {
+   "px": 1048,
+   "box": [
+    0,
+    0
+   ]
+  },
+  "images/d/issdc-robot-grabber-1097.webp": {
+   "px": 1050,
+   "box": [
+    0,
+    0
+   ]
+  },
+  "images/d/issdc-with-dad-1152.webp": {
+   "px": 1059,
+   "box": [
+    0,
+    0
+   ]
+  },
+  "images/d/logo-issdc-192.webp": {
+   "px": 0,
+   "box": [
+    132,
+    132
    ]
   },
   "images/issdc-alaskol-cover.webp": {
@@ -251,43 +300,8 @@
     0
    ]
   },
-  "images/issdc-china-finals.webp": {
-   "px": 1116,
-   "box": [
-    0,
-    0
-   ]
-  },
-  "images/issdc-ksc-team.webp": {
-   "px": 1059,
-   "box": [
-    0,
-    0
-   ]
-  },
-  "images/issdc-presenting.webp": {
-   "px": 1056,
-   "box": [
-    0,
-    0
-   ]
-  },
   "images/issdc-robot-clamp.webp": {
    "px": 1232,
-   "box": [
-    0,
-    0
-   ]
-  },
-  "images/issdc-robot-cutter.webp": {
-   "px": 1047,
-   "box": [
-    0,
-    0
-   ]
-  },
-  "images/issdc-robot-grabber.webp": {
-   "px": 1050,
    "box": [
     0,
     0
@@ -305,20 +319,6 @@
    "box": [
     0,
     0
-   ]
-  },
-  "images/issdc-with-dad.webp": {
-   "px": 1059,
-   "box": [
-    0,
-    0
-   ]
-  },
-  "images/logo-issdc.webp": {
-   "px": 0,
-   "box": [
-    132,
-    132
    ]
   }
  },
@@ -339,13 +339,6 @@
   }
  },
  "work/forward-closure.html": {
-  "images/card-toy.webp": {
-   "px": 1059,
-   "box": [
-    0,
-    0
-   ]
-  },
   "images/closure-fos.webp": {
    "px": 1669,
    "box": [
@@ -396,19 +389,56 @@
    ]
   }
  },
+ "work/ge-bracket.html": {
+  "images/card-toy.webp": {
+   "px": 1059,
+   "box": [
+    0,
+    0
+   ]
+  },
+  "images/ge-ashby.webp": {
+   "px": 1668,
+   "box": [
+    0,
+    0
+   ]
+  },
+  "images/ge-original-bracket.webp": {
+   "px": 1235,
+   "box": [
+    0,
+    0
+   ]
+  },
+  "images/logo-duke.svg": {
+   "px": 0,
+   "box": [
+    246,
+    88
+   ]
+  }
+ },
  "work/happy-meal.html": {
+  "images/d/playseat-iso-1152.webp": {
+   "px": 1059,
+   "box": [
+    0,
+    0
+   ]
+  },
+  "images/d/toy-poster-2-936.webp": {
+   "px": 1052,
+   "box": [
+    0,
+    0
+   ]
+  },
   "images/logo-egr-corp.webp": {
    "px": 0,
    "box": [
     324,
     132
-   ]
-  },
-  "images/playseat-iso.webp": {
-   "px": 1059,
-   "box": [
-    0,
-    0
    ]
   },
   "images/toy-choke.webp": {
@@ -453,13 +483,6 @@
     0
    ]
   },
-  "images/toy-poster-2.webp": {
-   "px": 1052,
-   "box": [
-    0,
-    0
-   ]
-  },
   "images/toy-section.webp": {
    "px": 1057,
    "box": [
@@ -497,25 +520,32 @@
     0
    ]
   },
+  "images/d/playseat-cane-1152.webp": {
+   "px": 1059,
+   "box": [
+    0,
+    0
+   ]
+  },
+  "images/d/playseat-cane-out-1152.webp": {
+   "px": 1059,
+   "box": [
+    0,
+    0
+   ]
+  },
+  "images/d/playseat-poster-1152.webp": {
+   "px": 1059,
+   "box": [
+    0,
+    0
+   ]
+  },
   "images/logo-duke.svg": {
    "px": 0,
    "box": [
     246,
     88
-   ]
-  },
-  "images/playseat-cane-out.webp": {
-   "px": 1059,
-   "box": [
-    0,
-    0
-   ]
-  },
-  "images/playseat-cane.webp": {
-   "px": 1059,
-   "box": [
-    0,
-    0
    ]
   },
   "images/playseat-car63.webp": {
@@ -527,13 +557,6 @@
   },
   "images/playseat-iso.webp": {
    "px": 2284,
-   "box": [
-    0,
-    0
-   ]
-  },
-  "images/playseat-poster.webp": {
-   "px": 1059,
    "box": [
     0,
     0
@@ -611,35 +634,35 @@
     0
    ]
   },
-  "images/dwg-1-panel-frame.webp": {
+  "images/d/dwg-1-panel-frame-576.webp": {
    "px": 509,
    "box": [
     0,
     0
    ]
   },
-  "images/dwg-2-panel.webp": {
+  "images/d/dwg-2-panel-576.webp": {
    "px": 509,
    "box": [
     0,
     0
    ]
   },
-  "images/dwg-3-l-bracket.webp": {
+  "images/d/dwg-3-l-bracket-576.webp": {
    "px": 509,
    "box": [
     0,
     0
    ]
   },
-  "images/dwg-4-sidewall-mounting-plate.webp": {
+  "images/d/dwg-4-sidewall-mounting-plate-576.webp": {
    "px": 509,
    "box": [
     0,
     0
    ]
   },
-  "images/dwg-5-carriage-rail.webp": {
+  "images/d/dwg-5-carriage-rail-576.webp": {
    "px": 509,
    "box": [
     0,
@@ -655,6 +678,13 @@
   }
  },
  "work/smaller-work.html": {
+  "images/d/me321-grip-fos-1216.webp": {
+   "px": 1119,
+   "box": [
+    0,
+    0
+   ]
+  },
   "images/dwg-shuttle-2400.webp": {
    "px": 2283,
    "box": [
@@ -664,13 +694,6 @@
   },
   "images/iss-deorbit-poster.webp": {
    "px": 1960,
-   "box": [
-    0,
-    0
-   ]
-  },
-  "images/me321-grip-fos.webp": {
-   "px": 1120,
    "box": [
     0,
     0
@@ -720,7 +743,14 @@
     0
    ]
   },
-  "images/closure-machined.webp": {
+  "images/d/closure-machined-1152.webp": {
+   "px": 1059,
+   "box": [
+    0,
+    0
+   ]
+  },
+  "images/d/ttbw-slide-title-1152.webp": {
    "px": 1059,
    "box": [
     0,
@@ -749,13 +779,6 @@
    ]
   },
   "images/ttbw-paper.webp": {
-   "px": 1059,
-   "box": [
-    0,
-    0
-   ]
-  },
-  "images/ttbw-slide-title.webp": {
    "px": 1059,
    "box": [
     0,

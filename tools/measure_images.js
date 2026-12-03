@@ -7,7 +7,7 @@
 const { chromium } = require('playwright');
 const BASE = process.argv[2] || 'http://localhost:8000/';
 const PAGES = ['index.html', 'about.html', 'work/shear-balance.html', 'work/ttbw.html', 'work/forward-closure.html', 'work/happy-meal.html',
-  'work/playseat.html', 'leadership/issdc.html', 'leadership/coaching.html', 'leadership/teaching.html', 'work/smaller-work.html', '404.html'];
+  'work/playseat.html', 'leadership/issdc.html', 'leadership/coaching.html', 'leadership/teaching.html', 'work/smaller-work.html', 'work/ge-bracket.html', '404.html'];
 (async () => {
   const b = await chromium.launch();
   const need = {};   // page -> image -> need

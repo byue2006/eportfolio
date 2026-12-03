@@ -98,7 +98,7 @@ Please don't upload photos where the PlaySeat client's face is visible, unless h
 
 **Files to send when ready:**
 
-- [ ] **GE bracket photos** (any names; drop them in the top folder): a render or section view of the final design, V2 vs V6 section views, the four stress plots on the final version, one singularity refinement pair, the EduPack Ashby chart. Optional: a STEP export of the final bracket for a 3D viewer.
+- [ ] **GE bracket photos** (any names; drop them in the top folder): a render or section view of the final design, V2 vs V6 section views, the four stress plots on the final version, one singularity refinement pair. (The Ashby chart is already in, from your report.) Optional: a STEP export of the final bracket for a 3D viewer.
 
 - [ ] **Updated résumé PDF.** It should say "sole author" for the TTBW paper and list Duke Aero from August 2024. Upload it and it replaces `resume.pdf`. Before exporting from Word, set File → Properties → Title to "Brian Yue Résumé": right now the browser tab shows "Resume ME".
 
