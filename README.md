@@ -105,6 +105,7 @@ Search engines don't find a new site on their own for weeks, especially one noth
 
 Newest first. The detailed version, with what was considered and why, is the Decision log in `CLAUDE.md`.
 
+- **2026-12-03** GE bracket: load-case diagram redrawn to match GE's own figure.
 - **2026-12-03** New project page: GE engine bracket redesign (ME 321), second in Projects, which is now a 2×2 grid. Photos to come.
 - **2026-11-29** Search: checked that nothing blocks Google (every page answers it normally); notified Bing via IndexNow; the site is ready for Google Search Console's HTML-tag check.
 - **2026-11-23** Shear balance page: the carriage idea is now credited to the grad student in the story and the summary, not only in the "What was mine" box.

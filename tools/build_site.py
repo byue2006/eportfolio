@@ -668,7 +668,7 @@ P_['ge-bracket'] = dict(
   tags=['Granta EduPack', 'Onshape', 'SolidWorks FEA', 'Titanium PBF'],
   thumb=dict(kind='type', big='Ti-6Al-4V', cap='Corrugated core · 1.2 mm walls'),
   meta=[('Role', 'Material, CAD and FEA for the corrugated core'), ('When', 'Fall 2026'), ('Course', 'ME 321, Duke'), ('Status', 'Verification ongoing')],
-  lead='<figure class="p-lead" data-reveal>' + GE_LOADS + '<figcaption><b>Fig. 1</b>The four load cases. Each one is applied on its own, at the pin center midway between the clevis arms. Schematic drawn for this page, looking along the pin; not to scale.</figcaption></figure>',
+  lead='<figure class="p-lead" data-reveal>' + GE_LOADS + '<figcaption><b>Fig. 1</b>The four load cases, redrawn in SI units from Figure 2 of GE&#39;s challenge paper (Carter et al., 2014). Cases 1 to 3 look along the pin; case 4 looks down from above. Each one is applied on its own, at the pin center midway between the clevis arms. Not to scale.</figcaption></figure>',
   glance=[('Part', "GE's aircraft engine bracket, from its 2013 GrabCAD challenge; the course model is about 0.716× full size"),
           ('Process', 'Titanium powder bed fusion (PBF)'), ('Material', 'Ti-6Al-4V, printed and HIP\'d (ASTM F2924), chosen in Granta EduPack'),
           ('Pass criterion', 'Von Mises under 550 MPa in every load case (825 MPa yield ÷ 1.5)'),
