@@ -26,6 +26,15 @@
   "pos": "50% 60%",
   "tint": ""
  },
+ "ge-bracket": {
+  "label": "Lightweight design · additive manufacturing",
+  "title": "GE engine bracket redesign",
+  "foot": "Project · In progress",
+  "big": [
+   "ME 321"
+  ],
+  "bg": "#012169"
+ },
  "happy-meal": {
   "label": "Product design · injection molding",
   "title": "Modular Happy Meal train",

@@ -497,6 +497,10 @@ body.menu-open { overflow: hidden; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .vtable .pass { background: rgba(74, 222, 128, .12); color: #4ade80; } }
 :root[data-theme="dark"] .vtable .pass { background: rgba(74, 222, 128, .12); color: #4ade80; }
 .vtable .pass.proxy { background: rgba(180, 120, 0, .14); color: #8a5a00; }
+.vtable .pass.fail { background: rgba(185, 28, 28, .1); color: #b91c1c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .vtable .pass.fail { background: rgba(248, 113, 113, .12); color: #f87171; } }
+:root[data-theme="dark"] .vtable .pass.fail { background: rgba(248, 113, 113, .12); color: #f87171; }
+.vtable tr.hl th, .vtable tr.hl td { background: var(--accent-soft); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .vtable .pass.proxy { background: rgba(251, 191, 36, .14); color: #fbbf24; } }
 :root[data-theme="dark"] .vtable .pass.proxy { background: rgba(251, 191, 36, .14); color: #fbbf24; }
 @media (max-width: 640px) {
@@ -555,6 +559,7 @@ figcaption b { font-weight: 500; color: var(--ink); margin-right: 6px; }
 .diagram .t-big { font-family: var(--sans); font-size: 34px; font-weight: 600; fill: var(--ink); letter-spacing: -0.02em; }
 .diagram .t-body { font-family: var(--sans); font-size: 23px; fill: var(--ink-2); }
 .diagram .t-acc { fill: var(--accent); }
+.diagram .fill-acc { fill: var(--accent); }
 
 /* next project */
 .next { border-top: 1px solid var(--rule); }

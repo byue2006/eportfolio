@@ -37,7 +37,7 @@ HEAD_SCRIPT = ("document.documentElement.classList.add('js');"
 
 # ---------------------------------------------------------------- page order
 EXPER = ['shear-balance', 'ttbw']
-PROJ = ['forward-closure', 'happy-meal', 'playseat']
+PROJ = ['forward-closure', 'ge-bracket', 'happy-meal', 'playseat']
 LEAD = ['issdc', 'teaching', 'coaching']
 ORDER = [('work', s) for s in EXPER + PROJ] + [('leadership', s) for s in LEAD]
 GROUP_OF = {}
@@ -644,6 +644,95 @@ P_['playseat'] = dict(
     ('skills', 'Skills', tags(['Requirements elicitation', 'Requirements decomposition', 'Verification testing', 'User testing', 'Ergonomics', 'Laser cutting', 'Acrylic bending', 'Manual machining', 'Teamwork'])),
   ])
 
+# ME 321 final project (Fall 2026). Source of truth: Brian's project log (not in the repo). Verification is ongoing:
+# never say it passes all four cases, never headline the mass reduction, never say built, printed or tested.
+GE_LOADS = open(os.path.join(SCR, 'partials', 'ge-bracket-loads.html'), encoding='utf-8').read().strip()
+
+def vt(head, rows, hl=None):
+    """A results table; on phones each row becomes its own small card (labels from the header)."""
+    th = ''.join(f'<th scope="col">{h}</th>' for h in head)
+    body = ''
+    for n, r in enumerate(rows):
+        cells = f'<th scope="row">{r[0]}</th>' + ''.join(f'<td data-label="{esc(re.sub("<[^>]+>", "", h))}">{c}</td>' for h, c in zip(head[1:], r[1:]))
+        body += f'<tr{" class=\"hl\"" if hl == n else ""}>{cells}</tr>'
+    return f'<div class="figs" data-reveal><div class="vtable-wrap"><table class="vtable"><thead><tr>{th}</tr></thead><tbody>{body}</tbody></table></div></div>'
+
+FAIL = lambda why: f'<span class="pass fail">Fail</span> {why}'
+PEND = lambda why: f'<span class="pass proxy">Pending</span> {why}'
+
+P_['ge-bracket'] = dict(
+  kind='work', num='05', cat='Lightweight design · additive manufacturing', year='2026',
+  title='Redesigning the GE engine bracket', card_title='GE engine bracket redesign',
+  desc='A class redesign of the GE aircraft engine bracket for titanium powder bed fusion: material selection in Granta EduPack, a corrugated sandwich core in Onshape, and FEA iterations in SolidWorks Simulation.',
+  lede="I'm redesigning GE's engine bracket for printed titanium, with a corrugated core inside. I picked the alloy myself and have run five versions through FEA so far.",
+  tags=['Granta EduPack', 'Onshape', 'SolidWorks FEA', 'Titanium PBF'],
+  thumb=dict(kind='type', big='Ti-6Al-4V', cap='Corrugated core · 1.2 mm walls'),
+  meta=[('Role', 'Material, CAD and FEA for the corrugated core'), ('When', 'Fall 2026'), ('Course', 'ME 321, Duke'), ('Status', 'Verification ongoing')],
+  lead='<figure class="p-lead" data-reveal>' + GE_LOADS + '<figcaption><b>Fig. 1</b>The four load cases. Each one is applied on its own, at the pin center midway between the clevis arms. Schematic drawn for this page, looking along the pin; not to scale.</figcaption></figure>',
+  glance=[('Part', "GE's aircraft engine bracket, from its 2013 GrabCAD challenge; the course model is about 0.716× full size"),
+          ('Process', 'Titanium powder bed fusion (PBF)'), ('Material', 'Ti-6Al-4V, printed and HIP\'d (ASTM F2924), chosen in Granta EduPack'),
+          ('Pass criterion', 'Von Mises under 550 MPa in every load case (825 MPa yield ÷ 1.5)'),
+          ('Core', '45° triangular corrugation, 1.2 mm walls'), ('Tools', 'Granta EduPack, Onshape, SolidWorks Simulation')],
+  sections=[
+    ('challenge', 'The bracket', '''<div class="prose"><p>In 2013 GE ran a GrabCAD challenge to lighten one of its jet engine brackets, and it drew about 700 entries. The original was machined from titanium bar stock and weighed about 1.8 kg. It holds the engine cowling's loads during maintenance and stays bolted to the engine the rest of the time.</p>
+<p>For ME 321 we got a scaled version of the same part (going by its 13.64 mm pin hole, about 0.716 times full size) and GE's four load cases: 35.6 kN straight up, 37.8 kN outward, 42.3 kN at 42° from vertical, and a 565 N·m twist in the horizontal plane. The contest only asked for stress under yield, with no factor of safety. I held my design to more than that. I took the ASTM F2924 minimum yield for printed, HIP'd Ti-6Al-4V, 825 MPa, divided it by 1.5, the standard aircraft factor, and count anything over 550 MPa as a fail.</p></div>'''),
+    ('contribution', 'What was mine', '''<p class="contrib">I designed and analyzed the corrugated-core version. I chose the material myself in Granta EduPack, modeled the design in Onshape, and ran every FEA study and iteration in SolidWorks Simulation. My teammates took other core concepts, which aren't on this page. It's a class design project, so nothing has been printed or tested.</p>'''),
+    ('material', 'Picking the titanium', '''<div class="prose"><p>The contest already names Ti-6Al-4V, but I wanted to know if it was really the right call, so I started from what the bracket goes through and selected from scratch in Granta EduPack. It sits in the nacelle, which is a fire zone, so it can't be flammable. It also has to:</p>
+<ul>
+  <li>print by powder bed fusion, since nothing else can make the thin internal corrugation</li>
+  <li>take a nut and bolt</li>
+  <li>handle fresh and salt water</li>
+  <li>work from below −54 °C to above 150 °C</li>
+  <li>have a fracture toughness above 20 MPa·√m, for damage tolerance</li>
+  <li>have a fatigue strength above 100 MPa at 10⁷ cycles, for engine vibration and pressure and thermal cycles</li>
+</ul>
+<p>For a fixed shape, the load at first yield goes with yield strength and the mass goes with density, so I ranked what survived by specific strength, σ<sub>y</sub>/ρ. I didn't set a minimum yield, because the goal is the most load for the least mass, not a fixed load.</p></div>''' +
+      vt(['Rank', 'Material', 'Specific strength'], [
+        ('1', 'Ti-6Al-2Sn-2Zr-2Mo, solution treated and aged', '258 kJ/kg'), ('2', 'AISI 440C stainless, tempered at 316 °C', '242 kJ/kg'),
+        ('3', 'Ti-13V-11Cr-3Al, solution treated and aged', '241 kJ/kg'), ('4', 'AISI 440B stainless, tempered at 316 °C', '237 kJ/kg'),
+        ('5', '<strong>Ti-6Al-4V, aged</strong> (my pick)', '<strong>237 kJ/kg</strong>'), ('6', 'Ti-6Al-2Sn-2Zr-2Mo, annealed', '237 kJ/kg'),
+        ('7', 'Ti-3Al-8V-6Cr-4Zr-4Mo (Beta-C)', '235 kJ/kg'), ('8', 'Ti-17', '234 kJ/kg'), ('9', 'Ti-6Al-2Sn-4Zr-6Mo (6-2-4-6)', '233 kJ/kg'),
+        ('10', 'Ti-6Al-6V-2Sn, solution treated and aged', '227 kJ/kg')], hl=4) + '''
+<div class="prose" style="margin-top:28px"><p>Ti-6Al-4V came fifth, and I picked it anyway. The top ten sit within 12% of each other, which is inside the scatter of the database's own property ranges, so the ranking can't really separate them. Printing can. Ti-6Al-4V is the standard titanium for powder bed fusion, with powder, process parameters, a standard (ASTM F2924) and published data behind it. Most of the others are wrought aerospace grades with little PBF development.</p>
+<p>Density matters here too. Most of the walls are sized by what the printer can make (1.2 mm), not by stress, so in those places mass just follows density. The 440 stainless steels rank right next to titanium, but at about 7,800 kg/m³ against 4,430 they'd make those walls about 1.75 times heavier, and high-carbon martensitic steels tend to crack in laser PBF. My runner-up was 6-2-4-6, which handles heat better and is starting to be printed, but has far less qualification data.</p>
+<p>I wrote a custom SolidWorks material file for the printed, HIP'd grade: E = 113.8 GPa, ν = 0.342, ρ = 4,430 kg/m³, 825 MPa yield and 895 MPa tensile strength.</p></div>'''),
+    ('core', 'A corrugated core', '''<div class="prose"><p>My concept is a sandwich: a hollow shell with a 45° triangular corrugation inside, running along the load path from the clevis toward the bolts. The skins carry the bending and the corrugation carries the shear.</p>
+<p>Both of its main numbers come from manufacturing. 45° is about as shallow as a printed overhang can go without supports, so that fixed the web angle. With 45° webs the pitch is twice the cavity height, and the core's mass per unit length doesn't depend on the height at all. The walls are 1.2 mm, above the roughly 1 mm practical floor for titanium PBF (and exactly three 0.4 mm lines on an FDM printer).</p>
+<p>I built the whole core from one sketch in Onshape. The zigzag is a single symmetric thin extrude, trimmed to the bracket's outline with a Boolean against an unshelled copy of the body, then merged into the shell, so editing that one sketch changes the whole core. Rib features and "up to next" extrudes kept failing inside the hollow solid; the thin extrude and Booleans worked. I refilled the lugs the shell had hollowed, put 3 mm fillets at the lug roots, and cleaned up slivers and tiny voids.</p>
+<p>Onshape taught me a few things the hard way. Inserting a feature mid-history renumbers parts, and the Booleans downstream quietly grab the wrong one; my whole corrugation once disappeared into a hidden body. Now I name parts and merge at the end of the feature list. Hidden parts also still export, so I export only the final body and check that SolidWorks shows one solid body.</p></div>'''),
+    ('fea', 'Is that stress real?', '''<div class="prose"><p>Each load case is its own linear static study. The four bolt holes and the bottom of the base are fixed, which simplifies the bolted joint and stiffens the base a little, so stresses there read slightly low. The load goes in as a rigid remote load on both pin bores, placed at the pin center between the lugs. That behaves like GE's infinitely stiff pin without piling load onto the edges of the holes. The mesh is about 2 mm, curvature-based, with 0.5 mm controls at the hotspots (an ultrafine mesh everywhere crashed SolidWorks).</p>
+<p>Most of my scariest early results were setup mistakes. I caught a force applied "per item" on two faces, which doubled the load; a torque about the pin axis, a twist a pin can't carry; the remote load point left at the origin; the wrong titanium alloy; and the moment typed with the horizontal load's number. I also second-guessed the torsion axis once, then went back to Figure 2 of the GE paper, which draws the moment in the top view, and confirmed that it's vertical.</p>
+<p>After that, the question is whether a red spot is real. I refine the mesh locally. If the peak keeps climbing at the same spot, it's a singularity; if it settles and a whole region stays red, it's real.</p></div>''' +
+      vt(['Spot', 'What refining showed', 'Verdict'], [
+        ('Bolt-hole rims', 'Peak rose from 4.6 to 11.6 GPa, in a thin ring at the edge of the fixed face (that run still had the doubled load)', 'Singularity from the boundary condition. I fixed the base face too and report stress probed 2–3 mm away.'),
+        ('Sharp lug root', 'From 958 MPa to 3.49 GPa, in a thin band along the corner', 'Geometric singularity. Fixed with a 3 mm fillet.'),
+        ('Pin bores, early hollow lugs', 'A patch across the whole bore wall, about 800–900 MPa', 'Real: the classic net-section peak in a lug'),
+        ('Top skin under the lugs, at 1.2 mm', 'A wide patch, about 1.4–1.6 GPa', 'Real: a thin skin bending over a hollow cavity')]) + '''
+<div class="prose" style="margin-top:28px"><p>The rule I go by is that only concave corners and the edges of boundary conditions make singularities. Fillets fix the first kind. For the second, I probe 2–3 mm off the edge and back it up with the refinement. I never use averages, because yield happens at the peak.</p></div>'''),
+    ('iterations', 'Following the stress', '''<div class="prose"><p>My baseline is the solid course model before shelling: 137.83 cm³, or 610.6 g in Ti-6Al-4V. Every version below came from reading the last one's stress plots. There's no V4, because I made the lug and pedestal changes together as V5.</p></div>''' +
+      vt(['Version', 'What changed', 'Volume · mass', 'What FEA showed', 'Status'], [
+        ('V1', '2 mm shell, hollow lugs, sharp lug roots', 'Not recorded', 'Lug holes about 800–900 MPa in the angled case, lug faces about 500–550 MPa in vertical. Walls and core low everywhere.', FAIL('lugs')),
+        ('V2', 'Shell and core thinned to 1.2 mm; lugs filled solid and 2.5 mm thicker; 3 mm root fillets', '51.8 cm³ · 229.6 g', 'Top skin under the lugs about 1.4–1.6 GPa in vertical. Skin bending stress goes with 1/t², so 2 → 1.2 mm raised it about 2.8×.', FAIL('skin bending')),
+        ('V3', 'A solid pedestal under the lugs', 'About 65 cm³ · 288 g', '589 MPa vertical and 583 MPa horizontal at the lugs (a factor of safety of about 1.4). Pedestal only 17–170 MPa. Torsion: lug faces about 0.8–1.2 GPa.', FAIL('lugs in torsion')),
+        ('V5', 'Lugs 10 mm thick; the pedestal split into one solid wall under each lug, with corrugation between', '63.8 cm³ · 282.6 g', 'Angled case 350 MPa max, a pass with a factor of safety of 2.4. Torsion: about 0.9–1.1 GPa on the lug faces near the holes.', FAIL('lugs in torsion')),
+        ('V6', 'A Ø34 mm boss around each pin hole; triangular lightening holes in the pedestal walls', '65.75 cm³ · 291.3 g', 'The torsion lobes on the lug faces are gone. What\'s left is a 1.77 GPa spot and a thin sliver on edges, likely singular. Horizontal: 646 MPa max in the wall frames, under yield but over 550.', PEND('probing the hotspots')),
+        ('V7', 'The two lugs unified into one wide lug; a shallower base box; a thinner pedestal; edge fixes', '67.47 cm³ · 298.9 g', 'Not run yet', PEND('FEA'))]) + '''
+<div class="prose" style="margin-top:28px"><p>Torsion has been the hard case. Twisting in the horizontal plane pushes the two lugs sideways in opposite directions, with a force on each of about M/s, where s is the lug spacing. With about 20 mm between them that's about 28 kN per lug, applied about 44 mm up, so each lug bends like a cantilever around its hole. Its bending stress goes as (M/s)·h / (t·d²/6), so the depth of material around the hole, d, is the strongest lever because it's squared, followed by thickness and spacing. That's why the bigger boss in V6 got rid of the lobes. For V7 I merged the two lugs into one wide lug, after seeing in the class model that the mating part is a bar through the hole and nothing sits in the clevis gap, and I expect that to help more.</p>
+<p>The walls and the corrugation stayed low in every case from V1 on. The core reached its manufacturing limits, the 45° overhang and the 1.2 mm wall, long before its strength limits. The pedestal looked unloaded in the vertical case (17 MPa), but it carries 60–170 MPa in the horizontal case from the tipping moment, and it's what fixed V2's skin failure, so I lightened it with holes and kept it. I kept the base plate as well, since a closed box of top skin, walls and bottom plate resists torsion far better than an open section.</p>
+<p>The lightest geometry I've analyzed so far is V6, at 65.75 cm³ (291.3 g), which is 52.3% lighter than the solid course model. I'm not counting that as a result until its hotspots are probed and it passes.</p></div>'''),
+    ('status', 'Still to do', '''<div class="prose"><ul>
+  <li>Probe the V6 and V7 torsion and horizontal hotspots 2–3 mm off the edges, with an iso clip at 550 MPa, to confirm a pass.</li>
+  <li>Run all four cases on V7, plus a linear buckling study on the thin walls, aiming for a load factor of at least 1.5.</li>
+  <li>Turn the base into an X of box beams running from the lug pedestal to each bolt boss, and remove the sandwich in the corners. That's the shape the topology-optimized GE entries converged on.</li>
+  <li>If torsion shows margin, shrink the boss from Ø34 to Ø30 mm or thin the unified lug.</li>
+  <li>For a real titanium print: powder drain holes for the closed cavities, a build orientation that keeps down-facing surfaces at 45° or steeper, HIP, and machining the interfaces.</li>
+</ul></div>'''),
+    ('reflection', 'What I took away', '''<div class="prose"><p>The biggest thing I learned is to prove the FEA before trusting it. My first peak was 4.6 GPa, far over yield, and refining the mesh showed it was a math artifact. Most of my worst results were setup errors, so now I check the boundary conditions before I look at a single stress.</p>
+<p>I also learned where light structures actually fail. The corrugated core is efficient away from the loads, but wherever a concentrated load comes in, it needs solid material and a direct path to the supports. Thickness is unforgiving too. Thinning a wall saves mass in proportion, but bending strength drops with the square of the thickness and buckling resistance with the cube.</p>
+<p>Material selection doesn't end at the ranking, either. When the top ten sit inside the data scatter, manufacturability makes the call. And next time I'll change one thing per version when I can. V2 changed several things at once, and it was hard to tell which one did what.</p></div>'''),
+    ('skills', 'Skills', tags(['Granta EduPack', 'Ashby material selection', 'Onshape', 'SolidWorks Simulation (FEA)', 'Singularity checks', 'Design for additive manufacturing', 'Sandwich structures', 'Ti-6Al-4V'])),
+  ])
+
 P_['issdc'] = dict(
   kind='leadership', num='01', cat='Team systems design · 2021–24', year='2021–24',
   title='Space settlement design', card_title='ISSDC: captain and advisor',
@@ -752,6 +841,9 @@ CARD = {
   'forward-closure': dict(card_title='Unified forward closure', status=['Project', 'Flown'], dates='Duke Aero · Aug 2025 → present',
       lede='We used to machine three forward closures for every motor. I redesigned them as one part, and that part flew.',
       org=dict(word='DUKE AERO', sub='Solid Propulsion', name='Duke AERO', bg='#1d6363', logo='images/logo-duke-aero.svg', logo_w='70%')),
+  'ge-bracket': dict(card_title='GE engine bracket redesign', status=['Project', 'In progress'], dates='Duke ME 321 · Fall 2026',
+      lede="I'm redesigning GE's engine bracket for printed titanium, with a corrugated core inside. I picked the alloy myself and have run five versions through FEA so far.",
+      org=dict(word='ME 321', sub='ME 321 · Analysis for Design', name='Duke University', bg='#012169', logo='images/logo-duke.svg', logo_h=17)),
   'happy-meal': dict(card_title='Modular Happy Meal train', status=['Project', 'Toy Fair 2025'], dates='Duke · Spring 2025',
       lede='I modeled most of this Happy Meal train in Onshape. Kids swap the heads to build their own, and it costs $0.31 to make.',
       org=dict(word='EGR CORP', sub='Toy design · 2025 Toy Fair', name='EGR Corp', bg='#ffffff', fg='#1d1f24', logo='images/logo-egr-corp.webp', logo_w='88%', logo_h='70%')),
@@ -817,6 +909,8 @@ NUMS = {
                         ('1', 'port for both hydrostatic and hot fire'), ('Apr 2026', 'static hot fire'), ('Aug 2024', 'on Duke Aero since')],
     'ttbw': [('53', 'sources'), ('9', 'disciplines covered'), ('~23 EPNdB', 'cumulative margin to FAA Stage 4'),
              ('2.9 EPNdB', 'sideline margin under Stage 5'), ('100+', 'rehearsals before the talk'), ('$1,747', 'travel grant')],
+    'ge-bracket': [('4', 'GE load cases, each its own FEA study'), ('550 MPa', 'allowable stress, yield over a 1.5 safety factor'), ('1.2 mm', 'shell and corrugation walls'),
+                   ('45°', 'corrugation angle, the print overhang limit'), ('237 kJ/kg', 'specific strength of my pick, 5th of the top 10'), ('5', 'versions through FEA so far')],
     'happy-meal': [('$0.31', 'per unit in PETG'), ('3', 'swappable heads'), ('±0.01 mm', 'shaft collar bore'),
                    ('+0.55', 'Pugh score for the train'), ('100,000', 'units a week per press'), ('1.25 in', 'choke tube, passed')],
     'playseat': [('6 / 6', 'requirements verified, 1 by proxy'), ('15.72 lb', 'against a 20 lb target'), ('11', 'weeks, concept to delivery'),
@@ -943,7 +1037,7 @@ def home():
     </div>
     <div class="group">
       <div class="sub-head" data-reveal><h3>Projects</h3><span class="label">Design team · coursework · client work</span></div>
-      <div class="cards three">{proj_cards}</div>
+      <div class="cards{" three" if len(PROJ) % 3 == 0 else ""}">{proj_cards}</div>
     </div>
   </div>
 </section>
