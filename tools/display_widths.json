@@ -58,7 +58,7 @@
     0
    ]
   },
-  "images/d/closure-machined-1280.webp": {
+  "images/d/closure-machined-1216.webp": {
    "px": 1104,
    "box": [
     0,
@@ -79,7 +79,7 @@
     0
    ]
   },
-  "images/d/playseat-iso-1280.webp": {
+  "images/d/playseat-iso-1216.webp": {
    "px": 1104,
    "box": [
     0,
@@ -88,6 +88,13 @@
   },
   "images/d/portrait-1024.webp": {
    "px": 894,
+   "box": [
+    0,
+    0
+   ]
+  },
+  "images/ge-section.webp": {
+   "px": 1409,
    "box": [
     0,
     0
@@ -374,6 +381,13 @@
     0
    ]
   },
+  "images/ge-section.webp": {
+   "px": 1124,
+   "box": [
+    0,
+    0
+   ]
+  },
   "images/logo-duke-aero.svg": {
    "px": 0,
    "box": [
@@ -397,6 +411,13 @@
     0
    ]
   },
+  "images/d/ge-original-bracket-661.webp": {
+   "px": 1235,
+   "box": [
+    0,
+    0
+   ]
+  },
   "images/ge-ashby.webp": {
    "px": 1668,
    "box": [
@@ -404,8 +425,64 @@
     0
    ]
   },
-  "images/ge-original-bracket.webp": {
-   "px": 1235,
+  "images/ge-core-fea.webp": {
+   "px": 1053,
+   "box": [
+    0,
+    0
+   ]
+  },
+  "images/ge-corrugation.webp": {
+   "px": 1053,
+   "box": [
+    0,
+    0
+   ]
+  },
+  "images/ge-iso-horizontal.webp": {
+   "px": 1054,
+   "box": [
+    0,
+    0
+   ]
+  },
+  "images/ge-iso-torsion.webp": {
+   "px": 1668,
+   "box": [
+    0,
+    0
+   ]
+  },
+  "images/ge-iso-vertical.webp": {
+   "px": 1054,
+   "box": [
+    0,
+    0
+   ]
+  },
+  "images/ge-section.webp": {
+   "px": 1669,
+   "box": [
+    0,
+    0
+   ]
+  },
+  "images/ge-v1-lug.webp": {
+   "px": 1053,
+   "box": [
+    0,
+    0
+   ]
+  },
+  "images/ge-v1.webp": {
+   "px": 1053,
+   "box": [
+    0,
+    0
+   ]
+  },
+  "images/ge-v3.webp": {
+   "px": 1514,
    "box": [
     0,
     0

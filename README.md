@@ -105,6 +105,7 @@ Search engines don't find a new site on their own for weeks, especially one noth
 
 Newest first. The detailed version, with what was considered and why, is the Decision log in `CLAUDE.md`.
 
+- **2026-12-03** Engine bracket: reworded so it's clearly a class project (no GE connection); your screenshots placed on the page; your section view is the card picture.
 - **2026-12-03** GE bracket: facts checked against GE's paper and your material-selection report; added your Ashby chart and GE's photo of the original bracket.
 - **2026-12-03** GE bracket: load-case diagram redrawn to match GE's own figure.
 - **2026-12-03** New project page: GE engine bracket redesign (ME 321), second in Projects, which is now a 2×2 grid. Photos to come.

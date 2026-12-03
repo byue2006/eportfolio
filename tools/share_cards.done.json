@@ -28,12 +28,12 @@
  },
  "ge-bracket": {
   "label": "Lightweight design · additive manufacturing",
-  "title": "GE engine bracket redesign",
+  "title": "Jet engine bracket redesign",
   "foot": "Project · In progress",
-  "big": [
-   "ME 321"
-  ],
-  "bg": "#012169"
+  "image": "images/ge-section.webp",
+  "fit": false,
+  "pos": "52% 50%",
+  "tint": ""
  },
  "happy-meal": {
   "label": "Product design · injection molding",

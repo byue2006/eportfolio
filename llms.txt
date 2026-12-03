@@ -16,7 +16,7 @@ This is my portfolio. Every page is plain HTML and readable without JavaScript. 
 
 ## Projects
 - [Unified forward closure](https://brianyue.me/work/forward-closure): Project, Flown, Duke Aero, Aug 2025 to present. We used to machine three forward closures for every motor. I redesigned them as one part, and that part flew.
-- [GE engine bracket redesign](https://brianyue.me/work/ge-bracket): Project, In progress, Duke ME 321, Fall 2026. I'm redesigning GE's engine bracket for printed titanium, with a corrugated core inside. I picked the alloy myself and have run five versions through FEA so far.
+- [Jet engine bracket redesign](https://brianyue.me/work/ge-bracket): Project, In progress, Duke ME 321, Fall 2026. For a class project, I'm redesigning a jet engine bracket for printed titanium, with a corrugated core inside. I picked the alloy myself and have run five versions through FEA so far.
 - [Modular Happy Meal train](https://brianyue.me/work/happy-meal): Project, Toy Fair 2025, Duke, Spring 2025. I modeled most of this Happy Meal train in Onshape. Kids swap the heads to build their own, and it costs $0.31 to make.
 - [Accessible PlaySeat](https://brianyue.me/work/playseat): Project, Delivered, Duke EGR 101, Sep 2024 to Dec 2024. We built a play seat for a three-year-old who loves Formula 1. The first time he sat in it, we learned the wheels were in the wrong place.
 
