@@ -105,6 +105,7 @@ Search engines don't find a new site on their own for weeks, especially one noth
 
 Newest first. The detailed version, with what was considered and why, is the Decision log in `CLAUDE.md`.
 
+- **2026-12-03** Engine bracket marked finished: past-tense summary with the 65.9% mass reduction, "Where I stopped" (still honest about the leftover hotspots) and "If I came back to it".
 - **2026-12-03** Engine bracket: 3D viewer of V10 with an Outside / Cut-away switch and labels; the iterations rewritten as a V1–V10 story; V5 and V10 results added.
 - **2026-12-03** Engine bracket: reworded so it's clearly a class project (no GE connection); your screenshots placed on the page; your section view is the card picture.
 - **2026-12-03** GE bracket: facts checked against GE's paper and your material-selection report; added your Ashby chart and GE's photo of the original bracket.

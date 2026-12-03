@@ -98,7 +98,7 @@ Please don't upload photos where the PlaySeat client's face is visible, unless h
 
 **Files to send when ready:**
 
-- [x] **Engine bracket:** V10 is on the page in 3D (outside and cut-away), with your V1–V10 story and plots. Next: when the fillets, bore-end margin and buckling study are done, send the results and the page gets updated (and the mass reduction can go in the summary).
+- [x] **Engine bracket:** finished. V10 is on the page in 3D (outside and cut-away) with your V1–V10 story and plots, and the summary now gives the 65.9% mass reduction. If you ever do the fillets, bore-end margin or buckling study, send the results and the page gets updated.
 
 - [ ] **Updated résumé PDF.** It should say "sole author" for the TTBW paper and list Duke Aero from August 2024. Upload it and it replaces `resume.pdf`. Before exporting from Word, set File → Properties → Title to "Brian Yue Résumé": right now the browser tab shows "Resume ME".
 
