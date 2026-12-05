@@ -82,6 +82,8 @@ The site is tuned to download as little as possible without looking any differen
   An image without a copy simply uses its original, so skipping this never breaks anything; the page is just heavier.
 - **3D models** are compressed about 4x with `python3 tools/compress_models.py` (run it last, after `build_media.py`, `recolor_balance.py` and the poster render). The viewer library only downloads when you scroll near a model; the preview image shows until then.
 - **Lighting** for the 3D viewer (`assets/studio.hdr`) is stored compressed by `tools/make_studio_env.py`.
+- **Fonts** (Geist and Geist Mono) are stored on the site itself in `assets/fonts/`, so pages never wait on Google's servers.
+- **Personal gallery data** (`personal/gallery.js`) is only read by the build; pages get the finished gallery and never download it.
 - Scripts, styles and pages are compressed in transit by Cloudflare automatically.
 
 ## Showing up in search
@@ -105,6 +107,7 @@ Search engines don't find a new site on their own for weeks, especially one noth
 
 Newest first. The detailed version, with what was considered and why, is the Decision log in `CLAUDE.md`.
 
+- **2026-12-05** Leaner site with no visible change: two unused images deleted, the gallery data no longer downloaded on every page, unused code and styles removed, fonts hosted on the site instead of Google, and the teaching page no longer asks for a photo that isn't there yet.
 - **2026-12-03** Engine bracket marked finished: past-tense summary with the 65.9% mass reduction, "Where I stopped" (still honest about the leftover hotspots) and "If I came back to it".
 - **2026-12-03** Engine bracket: 3D viewer of V10 with an Outside / Cut-away switch and labels; the iterations rewritten as a V1–V10 story; V5 and V10 results added.
 - **2026-12-03** Engine bracket: reworded so it's clearly a class project (no GE connection); your screenshots placed on the page; your section view is the card picture.

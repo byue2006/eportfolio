@@ -11,10 +11,8 @@ inbox
 README.md
 CLAUDE.md
 **/README.md
-# full-size photo originals: only the web copies in personal/_web are published
+# full-size photo originals and the gallery data (build_site.py reads it; pages never do): only the web copies in personal/_web are published
 personal/*
-!personal/gallery.js
-!personal/categories.js
 !personal/_web
 .wrangler
 node_modules

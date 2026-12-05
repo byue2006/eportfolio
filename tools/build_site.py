@@ -49,6 +49,8 @@ for _name, _lst in (('Work', EXPER + PROJ), ('Leadership', LEAD)):
 def esc(s): return html.escape(s, quote=True)
 
 def fig(src, alt, num, cap, w=None, h=None, mode='contain', group='g', ar=None, dropin=False, optional=False, pos=None):
+    if optional and not os.path.exists(os.path.join(OUT, src)):   # a slot for a photo not uploaded yet: leave it out until it is
+        return ''
     ar = ar or (w / h)
     cls = 'frame' + (' contain' if mode in ('contain', 'pad') else '') + (' pad' if mode == 'pad' else '')
     size = f' width="{w}" height="{h}"' if (w and h and not dropin) else ''
@@ -60,6 +62,8 @@ def fig(src, alt, num, cap, w=None, h=None, mode='contain', group='g', ar=None, 
             f'<figcaption><b>{num}</b>{cap}</figcaption></figure>')
 
 def row(*figs, reveal=True):
+    if not any(figs):   # every figure was an optional one whose photo isn't uploaded yet
+        return ''
     return f'<div class="row"{" data-reveal" if reveal else ""}>' + ''.join(figs) + '</div>'
 
 def lead(src, alt, num, cap, w, h, mode='contain', group='g', pos=None):
@@ -187,10 +191,16 @@ def _js_array(path, name):
 def _slug(t):
     return re.sub(r'^-|-$', '', re.sub(r'[^a-z0-9]+', '-', str(t or 'personal').lower()))
 
+# line icons for gallery tiles without photos, drawn like the site's diagrams
+ICONS = {
+    'volleyball': '<circle cx="50" cy="50" r="38"/><path d="M50 12c-6 14-6 30 0 38M50 50c-9 6-25 10-38 6M50 50c9 6 17 18 18 32"/><path d="M27 20c10 4 18 14 23 30M88 46c-12 6-26 6-38 4M24 80c4-12 14-24 26-30"/>',
+    'basketball': '<circle cx="50" cy="50" r="38"/><path d="M12 50h76M50 12v76"/><path d="M23 23c10 9 15 18 15 27s-5 18-15 27M77 23c-10 9-15 18-15 27s5 18 15 27"/>',
+    'music': '<path d="M36 60 H86 a5 5 0 0 1 0 10 H30"/><path d="M30 70 l-6 -3 v6 z"/><path d="M46 60 V70 M80 60 V70"/><path d="M36 60 H24 a11 11 0 0 1 0 -22 H52"/><path d="M52 36.5 C63 36 71 31 78 21 V55 C71 45 63 40 52 39.5"/><path d="M60 39.5 V60"/>',
+    'photography': '<rect x="14" y="30" width="72" height="48" rx="6"/><path d="M36 30l5-9h18l5 9"/><circle cx="50" cy="54" r="14"/><circle cx="50" cy="54" r="6"/>',
+}
+
 def _icons():
-    js = open(os.path.join(OUT, 'assets', 'site.js'), encoding='utf-8').read()
-    block = re.search(r'var ICONS = \{(.*?)\n  \};', js, re.S).group(1)
-    return dict(re.findall(r"(\w+): '([^']*)'", block))
+    return ICONS
 
 def personal_data():
     items = [i for i in _js_array('personal/gallery.js', 'PERSONAL_GALLERY') if i.get('src')]
@@ -369,9 +379,8 @@ def page(title, desc, P, active, main, progress=False, path=None, schema='', sha
 {schema}<link rel="icon" href="{P}favicon.svg" type="image/svg+xml">
 <link rel="icon" href="{P}favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="{P}apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:ital,wght@0,400;0,500;0,600;0,700;1,600..700&family=Geist+Mono:wght@400;500;600&display=swap">
+<link rel="preload" href="{P}assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{P}assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{P}assets/site.css">
 <script>{HEAD_SCRIPT}</script>
 </head>
@@ -420,13 +429,11 @@ def page(title, desc, P, active, main, progress=False, path=None, schema='', sha
   <button class="lb-btn lb-nav lb-prev" type="button" data-step="-1" aria-label="Previous image">‹</button>
   <button class="lb-btn lb-nav lb-next" type="button" data-step="1" aria-label="Next image">›</button>
 </dialog>
-<script src="{P}personal/categories.js"></script>
-<script src="{P}personal/gallery.js"></script>
 <script src="{P}assets/site.js"></script>
 {MV}</body>
 </html>
 '''
-    return out.replace('{{P}}', P)
+    return out.replace('<div class="figs"></div>', '').replace('{{P}}', P)
 
 # ---------------------------------------------------------------- the TTBW diagram (reused from the single-page build)
 DIAGRAM = open(os.path.join(SCR, 'partials', 'ttbw-diagram.html'), encoding='utf-8').read().strip()
