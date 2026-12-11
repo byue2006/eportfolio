@@ -107,6 +107,7 @@ Search engines don't find a new site on their own for weeks, especially one noth
 
 Newest first. The detailed version, with what was considered and why, is the Decision log in `CLAUDE.md`.
 
+- **2026-12-11** Engine bracket updated to V12: new 3D model with labels, eleven versions and 65.7% lighter in the summary, V11 and V12 in the table and the story, your eight FEA renders, and your next steps.
 - **2026-12-05** Engine bracket: your PLA test photos in a new section, "Trying it in PLA" (printed V10, the team tried a bench test, the screws didn't grip well enough to load it).
 - **2026-12-05** Leaner site with no visible change: two unused images deleted, the gallery data no longer downloaded on every page, unused code and styles removed, fonts hosted on the site instead of Google, and the teaching page no longer asks for a photo that isn't there yet.
 - **2026-12-03** Engine bracket marked finished: past-tense summary with the 65.9% mass reduction, "Where I stopped" (still honest about the leftover hotspots) and "If I came back to it".

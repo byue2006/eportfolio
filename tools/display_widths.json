@@ -439,6 +439,20 @@
     0
    ]
   },
+  "images/d/ge-test-clamps-1152.webp": {
+   "px": 1059,
+   "box": [
+    0,
+    0
+   ]
+  },
+  "images/d/ge-test-setup-1152.webp": {
+   "px": 1061,
+   "box": [
+    0,
+    0
+   ]
+  },
   "images/d/ge-v1-1152.webp": {
    "px": 1054,
    "box": [
@@ -516,22 +530,64 @@
     0
    ]
   },
-  "images/ge-test-clamps.webp": {
-   "px": 1059,
-   "box": [
-    0,
-    0
-   ]
-  },
-  "images/ge-test-setup.webp": {
-   "px": 1061,
-   "box": [
-    0,
-    0
-   ]
-  },
   "images/ge-v10-section.webp": {
    "px": 1633,
+   "box": [
+    0,
+    0
+   ]
+  },
+  "images/ge-v12-42-section.webp": {
+   "px": 1053,
+   "box": [
+    0,
+    0
+   ]
+  },
+  "images/ge-v12-42.webp": {
+   "px": 1054,
+   "box": [
+    0,
+    0
+   ]
+  },
+  "images/ge-v12-horizontal-section.webp": {
+   "px": 1052,
+   "box": [
+    0,
+    0
+   ]
+  },
+  "images/ge-v12-horizontal.webp": {
+   "px": 1053,
+   "box": [
+    0,
+    0
+   ]
+  },
+  "images/ge-v12-torsion-section.webp": {
+   "px": 1053,
+   "box": [
+    0,
+    0
+   ]
+  },
+  "images/ge-v12-torsion.webp": {
+   "px": 1053,
+   "box": [
+    0,
+    0
+   ]
+  },
+  "images/ge-v12-vertical-section.webp": {
+   "px": 1053,
+   "box": [
+    0,
+    0
+   ]
+  },
+  "images/ge-v12-vertical.webp": {
+   "px": 1053,
    "box": [
     0,
     0

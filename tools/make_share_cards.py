@@ -95,6 +95,15 @@ def main():
         open(os.path.join(tmp, 'lockup.svg'), 'w').write(lockup_svg(ON_LIGHT))
         jobs = []
         for slug, c in cards.items():
+            pick = PICK.get(slug, {})
+            if pick.get('fit') and c.get('image'):   # a render on a transparent background: trim the empty margins so the part fills the tile
+                im = Image.open(os.path.join(ROOT, pick.get('image') or c['image'])).convert('RGBA')
+                box = im.getchannel('A').point(lambda a: 255 if a > 8 else 0).getbbox()
+                if box:
+                    pad = int(0.04 * max(box[2] - box[0], box[3] - box[1]))
+                    im = im.crop((max(0, box[0] - pad), max(0, box[1] - pad), min(im.width, box[2] + pad), min(im.height, box[3] + pad)))
+                im.save(os.path.join(tmp, f'{slug}-pic.png'))
+                c = {**c, 'image': os.path.join(tmp, f'{slug}-pic.png')}
             open(os.path.join(tmp, f'{slug}.html'), 'w', encoding='utf-8').write(card_html(slug, c))
             jobs.append({'html': os.path.join(tmp, f'{slug}.html'), 'out': os.path.join(tmp, f'{slug}.png'), 'transparent': False, 'fit': True})
         jf = os.path.join(tmp, 'jobs.json')

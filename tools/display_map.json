@@ -37,7 +37,15 @@
   "images/ge-v10-42-iso.webp": "images/d/ge-v10-42-iso-1152.webp",
   "images/ge-v10-42.webp": "images/d/ge-v10-42-1152.webp",
   "images/ge-v10-torsion-iso.webp": "images/d/ge-v10-torsion-iso-1152.webp",
-  "images/ge-v10-torsion.webp": "images/d/ge-v10-torsion-1152.webp"
+  "images/ge-v10-torsion.webp": "images/d/ge-v10-torsion-1152.webp",
+  "images/ge-v12-42-section.webp": "images/d/ge-v12-42-section-1152.webp",
+  "images/ge-v12-42.webp": "images/d/ge-v12-42-1152.webp",
+  "images/ge-v12-horizontal-section.webp": "images/d/ge-v12-horizontal-section-1152.webp",
+  "images/ge-v12-horizontal.webp": "images/d/ge-v12-horizontal-1152.webp",
+  "images/ge-v12-torsion-section.webp": "images/d/ge-v12-torsion-section-1152.webp",
+  "images/ge-v12-torsion.webp": "images/d/ge-v12-torsion-1152.webp",
+  "images/ge-v12-vertical-section.webp": "images/d/ge-v12-vertical-section-1152.webp",
+  "images/ge-v12-vertical.webp": "images/d/ge-v12-vertical-1152.webp"
  },
  "work/happy-meal.html": {
   "images/playseat-iso.webp": "images/d/playseat-iso-1152.webp",

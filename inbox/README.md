@@ -96,7 +96,7 @@ Please don't upload photos where the PlaySeat client's face is visible, unless h
 
 **Files to send when ready:**
 
-- [x] **Engine bracket:** finished. V10 is on the page in 3D (outside and cut-away) with your V1–V10 story and plots, the summary gives the 65.9% mass reduction, and your PLA test photos are in "Trying it in PLA". If you ever do the fillets, bore-end margin or buckling study, or get a load on the PLA print, send the results and the page gets updated.
+- [x] **Engine bracket:** updated to V12 (3D model, story, your eight renders, next steps). When you probe the lug-root fillet, find the 42° maximum or try V13, send the results and the page gets updated.
 
 - [ ] **Updated résumé PDF.** It should say "sole author" for the TTBW paper and list Duke Aero from August 2024. Upload it and it replaces `resume.pdf`. Before exporting from Word, set File → Properties → Title to "Brian Yue Résumé": right now the browser tab shows "Resume ME".
 
