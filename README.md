@@ -107,6 +107,7 @@ Search engines don't find a new site on their own for weeks, especially one noth
 
 Newest first. The detailed version, with what was considered and why, is the Decision log in `CLAUDE.md`.
 
+- **2026-12-17** Your own writing from the L'SPACE essays: your goals and updated coursework on About, the Atlantis visit on the ISSDC page, and "the first time something I'd worked on had flown" on the forward-closure page.
 - **2026-12-11** Engine bracket: the V12 stress values are described as estimates read from the color scale (the probe tool wasn't working), with no "still to probe".
 - **2026-12-11** Engine bracket updated to V12: new 3D model with labels, eleven versions and 65.7% lighter in the summary, V11 and V12 in the table and the story, your eight FEA renders, and your next steps.
 - **2026-12-05** Engine bracket: your PLA test photos in a new section, "Trying it in PLA" (printed V10, the team tried a bench test, the screws didn't grip well enough to load it).
