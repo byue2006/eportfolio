@@ -36,10 +36,15 @@
   var menu = document.getElementById('menu');
   function setMenu(open) {
     if (!menu || !menuBtn) return;
+    var r = menuBtn.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    menu.style.setProperty('--ox', cx + 'px'); menu.style.setProperty('--oy', cy + 'px');
+    menu.style.setProperty('--or', Math.ceil(Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy))) + 'px');
     menu.classList.toggle('open', open);
     body.classList.toggle('menu-open', open);
     menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    menuBtn.querySelector('span').textContent = open ? 'Close' : 'Menu';
+    var label = menuBtn.querySelector('span');
+    label.textContent = open ? 'Close' : 'Menu';
+    label.classList.remove('swap'); void label.offsetWidth; label.classList.add('swap');
     if (open) { header.classList.remove('hide'); menu.removeAttribute('inert'); }
     else menu.setAttribute('inert', '');
   }
@@ -135,9 +140,10 @@
     var original = hint ? hint.textContent : '';
     btn.addEventListener('click', function () {
       var text = btn.getAttribute('data-copy');
-      function done() {
+      function done() {   // a pulse confirms it (CSS), and the hint fades in through a blur
+        clearTimeout(btn._t); btn.classList.remove('done'); void btn.offsetWidth;
         btn.classList.add('done'); if (hint) hint.textContent = 'Copied';
-        setTimeout(function () { btn.classList.remove('done'); if (hint) hint.textContent = original; }, 1600);
+        btn._t = setTimeout(function () { btn.classList.remove('done'); if (hint) hint.textContent = original; }, 1600);
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(done, function () { location.href = 'mailto:' + text; });
@@ -191,11 +197,16 @@
     if (hashEl) setTimeout(function () { hashEl.scrollIntoView(); }, 60);
   }
 
-  /* ---------- lightbox ---------- */
+  /* ---------- lightbox ----------
+     The picture grows out of the thumbnail you clicked and shrinks back into it on close (the thumbnail's own copy shows at
+     once, so the box is right before the full-size file arrives). Arrows, keys or a swipe move through the figure group; at
+     the first or last picture it gives a little and springs back instead of wrapping. A swipe tilts with its speed. */
   var dlg = document.getElementById('lightbox');
   if (dlg && typeof dlg.showModal === 'function') {
     var lbImg = dlg.querySelector('img'), lbCap = dlg.querySelector('.lb-cap');
-    var group = [], index = 0;
+    var group = [], index = 0, closing = false, dragged = false;
+    var motion = function () { return !reduce && !doc.classList.contains('present') && typeof lbImg.animate === 'function'; };
+    var EASE = 'cubic-bezier(.2,.8,.2,1)';
     var captionFor = function (a) {
       if (a.getAttribute('data-caption')) return a.getAttribute('data-caption');
       var fig = a.closest('figure'); var cap = fig && fig.querySelector('figcaption');
@@ -203,14 +214,97 @@
       var num = cap.querySelector('b'); var all = cap.textContent.trim();
       return num ? num.textContent + '  ' + all.slice(num.textContent.length).trim() : all;
     };
-    var show = function (i) {
-      index = (i + group.length) % group.length;
-      var a = group[index]; var im = a.querySelector('img');
+    var thumbOf = function (a) { var im = a && a.querySelector('img'); return im && im.complete && im.naturalWidth ? im : null; };
+    var setNav = function () {
+      var many = group.length > 1;
+      dlg.querySelectorAll('[data-step]').forEach(function (b) {
+        var s = Number(b.getAttribute('data-step'));
+        var edge = many && ((s < 0 && index === 0) || (s > 0 && index === group.length - 1));
+        b.hidden = !many; b.classList.toggle('at-edge', edge); b.setAttribute('aria-disabled', edge ? 'true' : 'false');
+      });
+    };
+    /* show group member a: the copy already on the page first, sized as the full file will be, then the full file */
+    var put = function (a) {
+      var im = a.querySelector('img'), quick = thumbOf(a), full = a.getAttribute('href');
       dlg.classList.remove('zoomed'); dlg.classList.add('no-zoom');
-      lbImg.onload = function () { dlg.classList.toggle('no-zoom', lbImg.naturalWidth < lbImg.clientWidth * 1.2); };
-      lbImg.src = a.getAttribute('href'); lbImg.alt = im ? im.alt : '';
+      lbImg.style.width = '';
+      var settle = function () {
+        if (group[index] !== a || lbImg.getAttribute('src') !== full) return;
+        lbImg.style.width = '';
+        dlg.classList.toggle('no-zoom', lbImg.naturalWidth < lbImg.clientWidth * 1.2);
+      };
+      lbImg.onload = settle;
+      lbImg.alt = im ? im.alt : '';
       lbCap.textContent = captionFor(a);
-      dlg.querySelectorAll('[data-step]').forEach(function (b) { b.hidden = group.length < 2; });
+      var quickSrc = quick ? (quick.currentSrc || quick.src) : '';
+      if (quickSrc && quickSrc !== new URL(full, location.href).href) {
+        var nw = +quick.getAttribute('width') || quick.naturalWidth, nh = +quick.getAttribute('height') || quick.naturalHeight;
+        var maxW = Math.min(innerWidth * 0.96, 1400), maxH = innerHeight * 0.94 - 72;
+        lbImg.style.width = Math.round(Math.min(nw, maxW, maxH * nw / nh)) + 'px';
+        lbImg.src = quickSrc;
+        var pre = new Image();
+        pre.onload = function () { if (group[index] === a) lbImg.src = full; };
+        pre.src = full;
+      } else {
+        lbImg.src = full;
+      }
+    };
+    /* the thumbnail's visible box, and how the full picture has to be scaled and cropped to match it */
+    var flip = function (im, closingAnim) {
+      if (!im || !motion()) return null;
+      var T = im.getBoundingClientRect(), F = lbImg.getBoundingClientRect();
+      if (!T.width || !F.width || T.bottom < 0 || T.top > innerHeight) return null;
+      var cs = getComputedStyle(im), pos = (cs.objectPosition || '50% 50%').split(' ');
+      var pct = function (v) { return /%$/.test(v || '') ? parseFloat(v) / 100 : 0.5; };
+      var px = pct(pos[0]), py = pct(pos[1] || pos[0]);
+      var pl = parseFloat(cs.paddingLeft) || 0, pr = parseFloat(cs.paddingRight) || 0, pt = parseFloat(cs.paddingTop) || 0, pb = parseFloat(cs.paddingBottom) || 0;
+      var box = { left: T.left + pl, top: T.top + pt, width: T.width - pl - pr, height: T.height - pt - pb };
+      if (cs.objectFit === 'contain') {   // the picture sits inside its box: start from the picture itself
+        var c = Math.min(box.width / im.naturalWidth, box.height / im.naturalHeight), w = im.naturalWidth * c, h = im.naturalHeight * c;
+        box = { left: box.left + (box.width - w) * px, top: box.top + (box.height - h) * py, width: w, height: h };
+      }
+      var s = Math.max(box.width / F.width, box.height / F.height);
+      var ox = F.width - box.width / s, oy = F.height - box.height / s;
+      var l = ox * px, r = ox - l, t = oy * py, b = oy - t;
+      var tx = (box.left + box.width / 2) - (F.left + F.width / 2) - s * (l - r) / 2;
+      var ty = (box.top + box.height / 2) - (F.top + F.height / 2) - s * (t - b) / 2;
+      var frame = im.closest('.frame, .media, .ptile-media') || im;
+      var rad = (parseFloat(getComputedStyle(frame).borderTopLeftRadius) || 0) / s;
+      var small = { transform: 'translate(' + tx + 'px,' + ty + 'px) scale(' + s + ')', clipPath: 'inset(' + t + 'px ' + r + 'px ' + b + 'px ' + l + 'px round ' + rad + 'px)' };
+      var big = { transform: 'none', clipPath: 'inset(0px 0px 0px 0px round 6px)' };
+      im.style.visibility = 'hidden';
+      var anim = lbImg.animate(closingAnim ? [big, small] : [small, big], { duration: closingAnim ? 300 : 440, easing: EASE, fill: 'forwards' });
+      return anim;
+    };
+    var openLb = function (a) {
+      put(a); setNav();
+      dlg.showModal();
+      var im = thumbOf(a), anim = flip(im, false);
+      if (motion()) { dlg.classList.add('opening'); setTimeout(function () { dlg.classList.remove('opening'); }, 700); }
+      if (anim) anim.onfinish = function () { anim.cancel(); im.style.visibility = ''; };
+    };
+    var closeLb = function () {
+      if (!dlg.open || closing) return;
+      var im = thumbOf(group[index]);
+      if (!motion() || dlg.classList.contains('zoomed')) { dlg.close(); return; }
+      closing = true; dlg.classList.add('closing');
+      var anim = flip(im, true) || lbImg.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.96)' }], { duration: 200, easing: 'ease-in', fill: 'forwards' });
+      anim.onfinish = function () {
+        dlg.close(); anim.cancel(); if (im) im.style.visibility = '';
+        closing = false; dlg.classList.remove('closing');
+      };
+    };
+    /* past the first or last picture: give a little, then spring back */
+    var rubber = function (x) { var d = 110, sgn = x < 0 ? -1 : 1; x = Math.abs(x); return sgn * (1 - 1 / (x * 0.55 / d + 1)) * d; };
+    var bounce = function (dir) {
+      if (!motion()) return;
+      lbImg.animate([{ transform: 'none' }, { transform: 'translateX(' + (dir * 22) + 'px)', offset: 0.3 }, { transform: 'none' }], { duration: 420, easing: 'ease-out' });
+    };
+    var go = function (dir, from) {
+      var j = index + dir;
+      if (j < 0 || j >= group.length) { bounce(dir); return; }
+      index = j; put(group[index]); setNav();
+      if (motion()) lbImg.animate([{ transform: from || 'translateX(' + (dir * 48) + 'px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 280, easing: EASE });
     };
     document.addEventListener('click', function (e) {
       var a = e.target.closest('a[data-lightbox]');
@@ -220,29 +314,74 @@
       group = Array.prototype.filter.call(document.querySelectorAll('a[data-lightbox="' + name + '"]'), function (x) {
         return x.getAttribute('href') && !x.closest('[hidden]');
       });
-      show(group.indexOf(a)); dlg.showModal();
+      index = group.indexOf(a);
+      openLb(a);
     });
     lbImg.addEventListener('click', function (e) {
       e.stopPropagation();
+      if (dragged) { dragged = false; return; }
       if (dlg.classList.contains('no-zoom')) return;
       if (dlg.classList.contains('zoomed')) { dlg.classList.remove('zoomed'); return; }
       var r = lbImg.getBoundingClientRect();
       var fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+      lbImg.style.width = '';
       dlg.classList.add('zoomed');
       dlg.scrollLeft = fx * lbImg.naturalWidth - e.clientX;
       dlg.scrollTop = fy * lbImg.naturalHeight - e.clientY;
     });
     dlg.addEventListener('click', function (e) {
       var step = e.target.closest('[data-step]');
-      if (step) { show(index + Number(step.getAttribute('data-step'))); return; }
-      if (e.target.closest('[data-close]') || (!dlg.classList.contains('zoomed') && (e.target === dlg || e.target.classList.contains('lb-inner')))) dlg.close();
+      if (step) { go(Number(step.getAttribute('data-step'))); return; }
+      if (e.target.closest('[data-close]') || (!dlg.classList.contains('zoomed') && (e.target === dlg || e.target.classList.contains('lb-inner')))) closeLb();
     });
+    dlg.addEventListener('cancel', function (e) { if (motion() && !dlg.classList.contains('zoomed')) { e.preventDefault(); closeLb(); } });
     document.addEventListener('keydown', function (e) {
       if (!dlg.open || group.length < 2) return;
-      if (e.key === 'ArrowRight') show(index + 1);
-      if (e.key === 'ArrowLeft') show(index - 1);
+      if (e.key === 'ArrowRight') go(1);
+      if (e.key === 'ArrowLeft') go(-1);
     });
-    dlg.addEventListener('close', function () { lbImg.removeAttribute('src'); dlg.classList.remove('zoomed'); });
+    /* swipe (touch and pen): the picture follows the finger and tilts with its speed */
+    var drag = null;
+    lbImg.addEventListener('pointerdown', function (e) {
+      dragged = false;
+      if (e.pointerType === 'mouse' || !e.isPrimary || dlg.classList.contains('zoomed') || closing) return;
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, lx: e.clientX, lt: e.timeStamp, v: 0, dx: 0, live: false };
+    });
+    lbImg.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!drag.live) {
+        if (Math.abs(dy) > 14 && Math.abs(dy) > Math.abs(dx)) { drag = null; return; }
+        if (Math.abs(dx) < 10) return;
+        drag.live = true; dragged = true;
+        try { lbImg.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      var dt = Math.max(1, e.timeStamp - drag.lt);
+      drag.v = 0.75 * drag.v + 0.25 * ((e.clientX - drag.lx) / dt); drag.lx = e.clientX; drag.lt = e.timeStamp; drag.dx = dx;
+      if (!motion()) return;
+      var edge = (dx > 0 && index === 0) || (dx < 0 && index === group.length - 1);
+      var tilt = Math.max(-7, Math.min(7, drag.v * 5));
+      lbImg.style.transform = 'translateX(' + (edge ? rubber(dx) : dx) + 'px) rotate(' + tilt + 'deg)';
+    });
+    var release = function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var d = drag; drag = null;
+      if (!d.live) return;
+      var cur = lbImg.style.transform || 'none'; lbImg.style.transform = '';
+      var dir = d.dx < 0 ? 1 : -1;
+      var can = dir > 0 ? index < group.length - 1 : index > 0;
+      var far = Math.abs(d.dx) > Math.min(110, innerWidth * 0.22) || Math.abs(d.v) > 0.45;
+      if (!motion()) { if (far && can) go(dir); return; }
+      if (far && can) {
+        var out = lbImg.animate([{ transform: cur, opacity: 1 }, { transform: 'translateX(' + (-dir * innerWidth * 0.55) + 'px) rotate(' + (-dir * 5) + 'deg)', opacity: 0 }], { duration: 170, easing: 'ease-in', fill: 'forwards' });
+        out.onfinish = function () { go(dir, 'translateX(' + (dir * innerWidth * 0.3) + 'px) rotate(' + (dir * 3) + 'deg)'); out.cancel(); };
+      } else {
+        lbImg.animate([{ transform: cur }, { transform: 'none' }], { duration: 460, easing: 'cubic-bezier(.3,1.5,.5,1)' });
+      }
+    };
+    lbImg.addEventListener('pointerup', release);
+    lbImg.addEventListener('pointercancel', release);
+    dlg.addEventListener('close', function () { lbImg.removeAttribute('src'); lbImg.style.width = ''; lbImg.style.transform = ''; dlg.classList.remove('zoomed'); });
   }
 })();
 
@@ -412,6 +551,7 @@
   document.addEventListener('click', function (e) {
     if (!e.target.closest || !e.target.closest('.theme-btn')) return;
     var next = doc.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    var btn = e.target.closest('.theme-btn'); btn.classList.remove('squash'); void btn.offsetWidth; btn.classList.add('squash');
     doc.setAttribute('data-theme', next);
     try { localStorage.setItem('by-theme', next); } catch (err) {}
     window.byThemeLabel();
@@ -615,4 +755,163 @@
       new IntersectionObserver(function (es) { st.auto = es[0].isIntersecting; kick(); }, { threshold: 0.55 }).observe(card);
     }
   });
+})();
+
+/* ---------- motion details ----------
+   Image placeholders, odometer key figures, labels that decode into place, the gliding Outside / Cut-away pill, and a home
+   card that grows into its project's banner when you open it. All of it decorates content that is already in the HTML
+   (search engines and screen readers get the plain text), and none of it runs in present mode or with reduced motion. */
+(function () {
+  var doc = document.documentElement;
+  var calm = function () { return doc.classList.contains('present') || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); };
+  var onView = function (els, fn, opts) {
+    if (!els.length) return;
+    if (!('IntersectionObserver' in window)) { els.forEach(fn); return; }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) { io.unobserve(en.target); fn(en.target); } });
+    }, opts || { rootMargin: '0px 0px -8% 0px', threshold: 0.25 });
+    els.forEach(function (el) { io.observe(el); });
+  };
+
+  /* placeholders: a picture that hasn't arrived yet shows a soft shimmer in its frame, then fades in (CSS) */
+  document.querySelectorAll('.frame img').forEach(function (img) {
+    if (img.complete) return;
+    img.classList.add('is-waiting');
+    var done = function () { img.classList.remove('is-waiting'); };
+    img.addEventListener('load', done); img.addEventListener('error', done);
+  });
+
+  /* expand the same element across pages: the home card you click grows into the project's banner, and back */
+  var path = function (u) { try { return new URL(u, location.href).pathname.replace(/(index)?\.html$/, '').replace(/\/$/, ''); } catch (e) { return null; } };
+  var isHome = function (u) { var p = path(u); return p !== null && (p === '' || /\/eportfolio$/.test(p)); };
+  var lead = function () { var l = document.querySelector('.p-lead'); return l && l.querySelector(':scope > .frame, :scope > .stage'); };
+  var cardFor = function (u) {
+    var p = path(u), hit = null;
+    document.querySelectorAll('.card > a[href]').forEach(function (a) { if (!hit && path(a.href) === p) hit = a.querySelector('.media'); });
+    return hit;
+  };
+  var morph = function (el, vt) {
+    if (!el || !vt) return;
+    el.style.viewTransitionName = 'lead';
+    var clear = function () { el.style.viewTransitionName = ''; };
+    vt.finished.then(clear, clear);
+  };
+  window.addEventListener('pageswap', function (e) {
+    if (!e.viewTransition || !e.activation || !e.activation.entry) return;
+    var to = e.activation.entry.url;
+    morph(cardFor(to) || (isHome(to) ? lead() : null), e.viewTransition);
+  });
+  window.addEventListener('pagereveal', function (e) {
+    if (!e.viewTransition) return;
+    if (calm()) { e.viewTransition.skipTransition(); return; }
+    var from = window.navigation && navigation.activation && navigation.activation.from;
+    if (!from || !from.url) return;
+    morph(cardFor(from.url) || (isHome(from.url) ? lead() : null), e.viewTransition);
+  });
+
+  if (calm()) return;
+
+  /* tap pill glide: the Outside / Cut-away highlight slides to the button you pick */
+  document.querySelectorAll('.stage .views').forEach(function (sw) {
+    var g = document.createElement('span'); g.className = 'glide'; g.setAttribute('aria-hidden', 'true');
+    sw.insertBefore(g, sw.firstChild); sw.classList.add('has-glide');
+    var place = function (instant) {
+      var b = sw.querySelector('button[aria-pressed="true"]'); if (!b) return;
+      if (instant) g.style.transition = 'none';
+      g.style.width = b.offsetWidth + 'px'; g.style.height = b.offsetHeight + 'px';
+      g.style.transform = 'translate(' + b.offsetLeft + 'px,' + b.offsetTop + 'px)';
+      if (instant) { void g.offsetWidth; g.style.transition = ''; }
+    };
+    place(true);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { place(true); });
+    sw.addEventListener('click', function () { place(false); });
+    window.addEventListener('resize', function () { place(true); });
+  });
+
+  /* odometer: when a key-figure grid first comes into view, each digit rolls up into place. The real number stays in the
+     page the whole time (its digits only go see-through while reels sit exactly on top of them), so the text, its
+     spacing and what screen readers and search engines get never change. */
+  var grids = Array.prototype.filter.call(document.querySelectorAll('.stats'), function (g) { return /\d/.test(g.textContent); });
+  var arm = function (grid) {
+    grid.querySelectorAll('.big').forEach(function (big) {
+      if (big.children.length || !/\d/.test(big.textContent)) return;
+      var text = big.textContent; big._odoText = text; big.textContent = '';
+      Array.prototype.forEach.call(text, function (ch) {
+        if (!/\d/.test(ch)) { big.appendChild(document.createTextNode(ch)); return; }
+        var s = document.createElement('span'); s.className = 'odo-ch'; s.textContent = ch; big.appendChild(s);
+      });
+      big.normalize();
+    });
+    var place = function () {
+      grid.querySelectorAll('.big').forEach(function (big) {
+        var box = big.getBoundingClientRect(), i = 0;
+        var layer = big.querySelector('.odo') || big.appendChild(Object.assign(document.createElement('span'), { className: 'odo' }));
+        layer.setAttribute('aria-hidden', 'true');
+        big.querySelectorAll('.odo-ch').forEach(function (ch) {
+          var r = ch.getBoundingClientRect();
+          var cell = layer.children[i] || layer.appendChild(document.createElement('span'));
+          if (!cell.firstChild) {
+            cell.className = 'odo-d';
+            var reel = document.createElement('span'); reel.className = 'odo-reel';
+            for (var k = 0; k <= 10; k++) reel.appendChild(document.createElement('span')).textContent = k % 10;
+            reel.setAttribute('data-to', ch.textContent === '0' ? 10 : ch.textContent);
+            reel.style.setProperty('--dl', (i * 0.07) + 's'); reel.style.setProperty('--t', (1.1 + i * 0.12) + 's');
+            cell.appendChild(reel);
+          }
+          cell.style.cssText = 'left:' + (r.left - box.left) + 'px;top:' + (r.top - box.top) + 'px;width:' + r.width + 'px;height:' + r.height + 'px;--h:' + r.height + 'px';
+          i++;
+        });
+      });
+    };
+    place();
+    grid.classList.add('odo-on');
+    var onResize = function () { place(); };
+    window.addEventListener('resize', onResize);
+    grid._odoDone = function () {
+      window.removeEventListener('resize', onResize);
+      grid.classList.remove('odo-on');
+      grid.querySelectorAll('.big').forEach(function (big) { if (big._odoText != null) big.textContent = big._odoText; });   // back to the plain original text
+    };
+  };
+  var roll = function (grid) {
+    if (!grid._odoDone) return;
+    requestAnimationFrame(function () {
+      var longest = 0;
+      grid.querySelectorAll('.odo-reel').forEach(function (r) {
+        r.style.transform = 'translateY(' + (-100 * r.getAttribute('data-to') / 11) + '%)';
+        longest = Math.max(longest, parseFloat(r.style.getPropertyValue('--t')) + parseFloat(r.style.getPropertyValue('--dl')));
+      });
+      setTimeout(grid._odoDone, longest * 1000 + 120);
+    });
+  };
+  if (grids.length) {
+    var ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+    ready.then(function () { grids.forEach(arm); onView(grids, roll); });
+  }
+
+  /* code to text: short monospace labels decode from scrambled characters, left to right */
+  var GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<>/_=+';
+  var decode = function (el) {
+    var final = el.textContent, n = final.length, start = 0, last = 0;
+    var dur = Math.min(950, 420 + n * 14);
+    var tick = function (now) {
+      if (!start) start = now;
+      var p = Math.min(1, (now - start) / dur);
+      if (p === 1) { el.textContent = final; return; }
+      if (now - last > 40) {
+        last = now;
+        var fixed = Math.floor(n * p * p * (3 - 2 * p)), out = '';
+        for (var j = 0; j < n; j++) out += (j < fixed || !/[A-Za-z0-9]/.test(final[j])) ? final[j] : GLYPHS[(Math.random() * GLYPHS.length) | 0];
+        el.textContent = out;
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  var labels = Array.prototype.filter.call(document.querySelectorAll('.label'), function (el) {
+    var t = el.textContent;
+    return !el.children.length && t.trim().length > 2 && t.length <= 48 && !el.closest('.menu, .site-header, a, button, .site-footer') &&
+           /mono/i.test(getComputedStyle(el).fontFamily);
+  });
+  onView(labels, decode, { rootMargin: '0px 0px -6% 0px', threshold: 1 });
 })();

@@ -180,7 +180,9 @@ button { font: inherit; color: inherit; }
 .pill.solid { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .theme-btn { padding: 0; width: 37px; height: 37px; justify-content: center; }
 .theme-btn svg { width: 16px; height: 16px; }
-:root[data-theme="dark"] .theme-btn .i-moon, :root:not([data-theme="dark"]) .theme-btn .i-sun { display: none; }
+.theme-btn { position: relative; display: inline-grid; place-items: center; }
+.theme-btn svg { grid-area: 1 / 1; transition: opacity .3s var(--ease), transform .5s var(--ease), filter .3s var(--ease); }
+:root[data-theme="dark"] .theme-btn .i-moon, :root:not([data-theme="dark"]) .theme-btn .i-sun { opacity: 0; transform: scale(.4) rotate(-90deg); filter: blur(4px); }   /* the two icons crossfade through a blur */
 .pill.solid:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .pill .arrow { transition: transform .3s var(--ease); }
 .pill:hover .arrow { transform: translateX(3px); }
@@ -559,6 +561,7 @@ body.menu-open { overflow: hidden; }
 /* figures */
 figure { margin: 0; }
 .figs { margin-top: 28px; display: grid; gap: 24px; }
+.figs > * { min-width: 0; }   /* a wide diagram scrolls inside its own box instead of widening the page on phones */
 .frame { position: relative; background: var(--plate); border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; }
 .frame img { width: 100%; height: 100%; object-fit: cover; filter: brightness(var(--img-dim)); }
 .frame.contain img { object-fit: contain; }
@@ -881,3 +884,88 @@ model-viewer:not(:defined) > * { display: none; }  /* hotspots and progress bar 
 .vid.is-playing .stage::after { display: none; }
 @media (max-width: 640px) { .hud-tl { left: 16px; top: 16px; } .hud-bl { left: 16px; bottom: 16px; } .stage .ctl { right: 10px; bottom: 10px; } .m3d .ctl [data-act="in"], .m3d .ctl [data-act="out"] { display: none; } }
 @media (prefers-reduced-motion: reduce) { .vid .start .ring, .stage .ctl button { transition: none; } }
+
+/* ---------- motion details (the last block of site.js, plus the lightbox, menu, copy and theme code) ----------
+   At rest every page looks exactly as before. Anything that moves is inside prefers-reduced-motion: no-preference and
+   skips present mode. */
+.pill { --pulse: var(--accent); }
+.site-footer .pill { --pulse: var(--accent-ink); }
+@keyframes pulse-ok { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--pulse) 55%, transparent); transform: none; } 25% { transform: scale(1.05); }
+  100% { box-shadow: 0 0 0 14px color-mix(in srgb, var(--pulse) 0%, transparent); transform: none; } }
+@keyframes blur-in { from { opacity: 0; filter: blur(5px); transform: translateY(3px); } to { opacity: 1; filter: none; transform: none; } }
+@keyframes squash { 0% { transform: none; } 30% { transform: scale(1.16, .84); } 60% { transform: scale(.94, 1.06); } 100% { transform: none; } }
+@keyframes lb-fade { from { opacity: 0; } }
+@keyframes lb-fade-out { to { opacity: 0; } }
+@keyframes lb-rise { from { opacity: 0; transform: translateY(6px); } }
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@keyframes mask-up { from { clip-path: inset(100% 0 0 0 round var(--radius)); } to { clip-path: inset(0 0 0 0 round var(--radius)); } }
+
+/* buttons and cards answer a press themselves (below), so the phone's default blue tap box is off for them */
+.pill, button, .card > a, .stage .views button { -webkit-tap-highlight-color: transparent; }
+
+/* Fitts: small controls get bigger invisible targets */
+.lb-btn::after, .theme-btn::after, .stage .ctl button::after { content: ''; position: absolute; inset: -6px; border-radius: 999px; }
+.stage .ctl button { position: relative; }
+@media (hover: hover) and (pointer: fine) { .lb-nav::after { inset: -120px -14px; border-radius: 0; } }
+@media (max-width: 640px) { .hs[data-dense]::after { content: ''; position: absolute; inset: -11px; border-radius: 50%; } }
+.lb-btn.at-edge { opacity: .35; cursor: default; }
+dialog.lb:not(.zoomed) img { touch-action: pan-y pinch-zoom; }
+
+/* tap pill glide: one highlight slides between Outside and Cut-away */
+.stage .views.has-glide .glide { position: absolute; top: 0; left: 0; border-radius: 999px; background: var(--st-acc); pointer-events: none;
+  transition: transform .45s cubic-bezier(.3, 1.35, .5, 1), width .45s var(--ease); }
+.stage .views.has-glide button { position: relative; z-index: 1; }
+.stage .views.has-glide button[aria-pressed="true"] { background: transparent; }
+
+/* odometer: reels sit exactly on each digit of a key figure while it rolls; the real digits are see-through meanwhile */
+.stats .big { position: relative; }
+.odo { position: absolute; inset: 0; pointer-events: none; }
+.odo-d { position: absolute; clip-path: inset(0 -.3em); }
+.odo-reel { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; align-items: flex-start;
+  transition: transform var(--t, 1.2s) cubic-bezier(.2, .8, .1, 1) var(--dl, 0s); }
+.odo-reel > span { height: var(--h); line-height: var(--h); }
+.odo-on .odo-ch { color: transparent; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* pulse to confirm: copying the email */
+  html:not(.present) .pill.done { animation: pulse-ok .7s var(--ease); }
+  html:not(.present) .pill.done .hint, html:not(.present) .menu-btn span.swap { animation: blur-in .35s var(--ease); }
+  /* toggle squash: the theme switch */
+  html:not(.present) .theme-btn.squash { animation: squash .5s var(--ease); }
+  /* origin-aware menu: it opens as a circle growing from the Menu button */
+  html:not(.present) .menu { opacity: 1; clip-path: circle(0px at var(--ox, calc(100% - 44px)) var(--oy, 34px));
+    transition: clip-path .42s cubic-bezier(.6, 0, .4, 1), visibility 0s .42s; }
+  html:not(.present) .menu.open { clip-path: circle(var(--or, 150vmax) at var(--ox, calc(100% - 44px)) var(--oy, 34px)); transition: clip-path .6s var(--ease); }
+  /* lightbox: stage the focus (the picture first, then its caption and buttons) */
+  html:not(.present) dialog.lb[open]::backdrop { animation: lb-fade .32s ease both; }
+  html:not(.present) dialog.lb.opening .lb-cap { animation: lb-rise .45s var(--ease) .2s both; }
+  html:not(.present) dialog.lb.opening .lb-btn { animation: lb-fade .4s ease .2s both; }
+  html:not(.present) dialog.lb.closing::backdrop { animation: lb-fade-out .3s ease forwards; }
+  html:not(.present) dialog.lb.closing .lb-cap, html:not(.present) dialog.lb.closing .lb-btn { opacity: 0; transition: opacity .15s; }
+  /* Doherty: every press answers at once */
+  html:not(.present) .pill:active, html:not(.present) .stage .views button:active, html:not(.present) .stage .ctl button:active,
+  html:not(.present) .lb-btn:not(.lb-nav):active { transform: scale(.95); transition-duration: .08s; }
+  html:not(.present) .lb-nav:active { transform: translateY(-50%) scale(.92); }
+  html:not(.present) .card > a .media { transition: transform .25s var(--ease); }
+  html:not(.present) .card > a:active .media { transform: scale(.985); transition-duration: .1s; }
+  /* skeleton handoff: a shimmer holds the frame until the picture arrives, then the picture fades in */
+  html.js:not(.present) .frame img { transition: opacity .5s var(--ease), transform .8s var(--ease); }
+  html.js:not(.present) .frame img.is-waiting { opacity: 0; }
+  html.js:not(.present) .frame:has(img.is-waiting)::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(105deg, transparent 35%, color-mix(in srgb, var(--ink) 7%, transparent) 50%, transparent 65%) 0 0 / 250% 100%;
+    animation: shimmer 1.4s linear infinite; }
+  /* reveal with a mask: pictures in a figure row rise into view, one after another */
+  html.js:not(.present) .row[data-reveal]:not(.in) > figure > .frame { clip-path: inset(100% 0 0 0 round var(--radius)); }
+  html.js:not(.present) .row[data-reveal].in > figure > .frame { animation: mask-up .85s cubic-bezier(.65, 0, .35, 1) calc(var(--fi, 0) * 90ms + 60ms) backwards; }
+  .row > figure:nth-child(2) > .frame { --fi: 1; }
+  .row > figure:nth-child(3) > .frame { --fi: 2; }
+  /* expand the same element: a home card grows into its project's banner (named by site.js only for that navigation) */
+  ::view-transition-group(lead) { animation-duration: .55s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+  ::view-transition-old(lead), ::view-transition-new(lead) { height: 100%; object-fit: cover; }
+}
+@media print {
+  .row .frame { clip-path: none !important; }
+  .frame img.is-waiting { opacity: 1 !important; }
+  .odo { display: none; }
+  .odo-on .odo-ch { color: inherit; }
+}

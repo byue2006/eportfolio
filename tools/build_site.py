@@ -25,6 +25,10 @@ BRAND_MARK = ('<svg class="mark" viewBox="0 0 512 512" aria-hidden="true" focusa
               '<path class="m-fg" d="M79.9 346V166H150Q183.5 166 201.2 177.7Q218.9 189.5 218.9 214.9Q218.9 226.1 214.4 234.3Q209.8 242.6 201.1 247.4Q192.3 252.2 179.8 253.1L179.7 252.8Q202.5 254.2 214.5 265.7Q226.5 277.2 226.5 296.4Q226.5 321.5 208.9 333.7Q191.2 346 158.6 346ZM118.5 314.7H156.7Q170.6 314.7 179.1 309Q187.6 303.3 187.6 291.8Q187.6 280.3 179.2 274.4Q170.8 268.5 156.7 268.5H118.5ZM118.5 240.5H148.8Q163.1 240.5 171.5 235Q180 229.5 180 218.9Q180 207.8 171.8 202.6Q163.6 197.3 148.8 197.3H118.5ZM291.3 346V276.1L228.7 166H271.3L310.7 238.6L349.8 166H392.4L330 276.1V346Z"/>'
               '<rect class="m-dot" x="405.1" y="319" width="27" height="27"/></svg>')
 
+# Doherty threshold: browsers that support it fetch a page as soon as you hover or press its link, so the next page is
+# usually there before the click finishes (same-site pages only; PDFs and new-tab links are left alone)
+SPECULATION = ('<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.pdf"}},'
+               '{"not":{"selector_matches":"[target=_blank]"}}]},"eagerness":"moderate"}]}</script>')
 HEAD_SCRIPT = ("document.documentElement.classList.add('js');"
   "try{var th=localStorage.getItem('by-theme');if(th==='light'||th==='dark')document.documentElement.setAttribute('data-theme',th);}catch(e){}"
   "try{var q=location.search;if(/[?&]present=0/.test(q))sessionStorage.removeItem('by-present');"
@@ -383,6 +387,7 @@ def page(title, desc, P, active, main, progress=False, path=None, schema='', sha
 <link rel="preload" href="{P}assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{P}assets/site.css">
 <script>{HEAD_SCRIPT}</script>
+{SPECULATION}
 </head>
 <body data-base="{P}">
 <a class="skip" href="#main">Skip to content</a>

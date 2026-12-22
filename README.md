@@ -107,6 +107,7 @@ Search engines don't find a new site on their own for weeks, especially one noth
 
 Newest first. The detailed version, with what was considered and why, is the Decision log in `CLAUDE.md`.
 
+- **2026-12-22** Motion: numbers roll like an odometer, labels decode into place, the lightbox grows from the picture you tap (swipe with tilt, springs at the ends), the menu opens from its button, pictures load with a shimmer, cards grow into their project page, and presses feel instant. Nothing looks different at rest, and none of it runs with reduced motion or in present mode. Also fixed: the bracket page was too wide on phones.
 - **2026-12-17** Your own writing from the L'SPACE essays: your goals and updated coursework on About, the Atlantis visit on the ISSDC page, and "the first time something I'd worked on had flown" on the forward-closure page.
 - **2026-12-11** Engine bracket: the V12 stress values are described as estimates read from the color scale (the probe tool wasn't working), with no "still to probe".
 - **2026-12-11** Engine bracket updated to V12: new 3D model with labels, eleven versions and 65.7% lighter in the summary, V11 and V12 in the table and the story, your eight FEA renders, and your next steps.
